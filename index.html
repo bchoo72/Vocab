@@ -27,7 +27,6 @@
   --border: #dfe5f0;
   --red: #e23b45;
   --red-light: #fff0f1;
-  --green: #18864b;
 }
 
 * {
@@ -123,6 +122,9 @@ button {
   font-size: 20px;
 }
 
+
+/* HOME */
+
 .home-main {
   flex: 1;
   display: flex;
@@ -179,6 +181,9 @@ button {
   color: var(--gray);
   font-size: 14px;
 }
+
+
+/* STUDY */
 
 .study-area {
   flex: 1;
@@ -271,6 +276,9 @@ button {
   font-weight: 850;
 }
 
+
+/* FORMS */
+
 .form-wrap {
   width: 100%;
   max-width: 760px;
@@ -328,6 +336,9 @@ button {
 .form-buttons .button {
   flex: 1;
 }
+
+
+/* LIBRARY */
 
 .library-header {
   position: sticky;
@@ -456,6 +467,24 @@ button {
   accent-color: var(--blue);
 }
 
+.word-detail-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 8px;
+  flex-wrap: wrap;
+}
+
+.small-button {
+  min-height: 34px;
+  padding: 6px 10px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: white;
+  color: var(--navy);
+  font-size: 12px;
+  font-weight: 750;
+}
+
 .empty-state {
   padding: 42px 18px;
   text-align: center;
@@ -472,6 +501,9 @@ button {
 .drag-active .word-list {
   touch-action: none;
 }
+
+
+/* IMPORT */
 
 .import-note {
   margin-top: 9px;
@@ -491,23 +523,8 @@ button {
   white-space: pre-wrap;
 }
 
-.word-detail-actions {
-  display: flex;
-  gap: 8px;
-  margin-top: 8px;
-  flex-wrap: wrap;
-}
 
-.small-button {
-  min-height: 34px;
-  padding: 6px 10px;
-  border-radius: 10px;
-  border: 1px solid var(--border);
-  background: white;
-  color: var(--navy);
-  font-size: 12px;
-  font-weight: 750;
-}
+/* TOAST */
 
 .toast {
   position: fixed;
@@ -540,19 +557,31 @@ button {
 </style>
 </head>
 
+
 <body>
+
+
+<!-- =========================
+     HOME
+========================= -->
 
 <section class="screen active" id="homeScreen">
 
   <header class="topbar">
-    <div class="page-title">Word Library</div>
+
+    <div class="page-title">
+      Word Library
+    </div>
 
     <button class="button" id="libraryButtonHome">
       ☰ Library
     </button>
+
   </header>
 
+
   <main class="home-main">
+
     <div class="home-box">
 
       <h1 class="home-title">
@@ -563,9 +592,11 @@ button {
         Build your own study library
       </div>
 
+
       <button class="begin" id="beginButton">
         Tap to begin
       </button>
+
 
       <div class="home-actions">
 
@@ -579,19 +610,41 @@ button {
 
       </div>
 
+
       <div class="home-stats">
-        <span id="totalCount">0</span> words
+
+        <span id="totalCount">
+          0
+        </span>
+        words
+
         ·
-        <span id="selectedCountHome">0</span> selected
+
+        <span id="selectedCountHome">
+          0
+        </span>
+        selected
+
         ·
-        <span id="dontKnowCountHome">0</span> don't know
+
+        <span id="dontKnowCountHome">
+          0
+        </span>
+        don't know
+
       </div>
 
     </div>
+
   </main>
 
 </section>
 
+
+
+<!-- =========================
+     WORD ONLY
+========================= -->
 
 <section class="screen" id="wordScreen">
 
@@ -601,9 +654,11 @@ button {
       ⌂
     </button>
 
+
     <span class="progress-pill" id="progressNumber">
       1
     </span>
+
 
     <button class="button" id="studyLibraryButton">
       ☰ Library
@@ -611,13 +666,22 @@ button {
 
   </header>
 
+
   <main class="study-area" id="wordTapArea">
 
     <div class="word-container">
 
-      <div class="study-word" id="studyWord"></div>
+      <div
+        class="study-word"
+        id="studyWord">
+      </div>
 
-      <div class="pronunciation" id="studyPronunciation"></div>
+
+      <div
+        class="pronunciation"
+        id="studyPronunciation">
+      </div>
+
 
       <div class="tap-hint">
         Tap for definition
@@ -630,6 +694,11 @@ button {
 </section>
 
 
+
+<!-- =========================
+     DEFINITION
+========================= -->
+
 <section class="screen" id="definitionScreen">
 
   <header class="topbar">
@@ -638,9 +707,11 @@ button {
       ⌂
     </button>
 
+
     <div class="page-title">
       Definition
     </div>
+
 
     <button class="button" id="definitionLibraryButton">
       ☰ Library
@@ -648,17 +719,34 @@ button {
 
   </header>
 
+
   <main class="study-area" id="definitionTapArea">
 
     <div class="word-container">
 
-      <div class="study-word" id="definitionWord"></div>
+      <div
+        class="study-word"
+        id="definitionWord">
+      </div>
 
-      <div class="pronunciation" id="definitionPronunciation"></div>
 
-      <div class="definition" id="definitionText"></div>
+      <div
+        class="pronunciation"
+        id="definitionPronunciation">
+      </div>
 
-      <div class="example" id="exampleText"></div>
+
+      <div
+        class="definition"
+        id="definitionText">
+      </div>
+
+
+      <div
+        class="example"
+        id="exampleText">
+      </div>
+
 
       <div class="tap-hint">
         Tap anywhere else for the next word
@@ -668,19 +756,23 @@ button {
 
   </main>
 
+
   <div class="study-buttons">
 
     <button class="button" id="backButton">
       ← Back
     </button>
 
+
     <button class="button homeButton">
       ⌂ Home
     </button>
 
+
     <button class="button" id="forwardButton">
       Forward →
     </button>
+
 
     <button class="button" id="sentenceButton">
       Use in a sentence
@@ -688,11 +780,13 @@ button {
 
   </div>
 
+
   <div class="bottom-buttons">
 
     <button class="button" id="skipButton">
       Skip
     </button>
+
 
     <button class="button danger" id="dontKnowButton">
       Don't Know
@@ -702,6 +796,11 @@ button {
 
 </section>
 
+
+
+<!-- =========================
+     LIBRARY
+========================= -->
 
 <section class="screen" id="libraryScreen">
 
@@ -713,15 +812,18 @@ button {
         ←
       </button>
 
+
       <div class="page-title">
         Library
       </div>
+
 
       <button class="button primary" id="addWordLibrary">
         + Add
       </button>
 
     </header>
+
 
     <div class="tools">
 
@@ -733,17 +835,21 @@ button {
         autocomplete="off"
       >
 
+
       <button class="button" id="selectAllButton">
         Select All
       </button>
+
 
       <button class="button" id="deselectAllButton">
         Deselect All
       </button>
 
+
       <button class="button" id="dragButton">
         Drag Select: Off
       </button>
+
 
       <button class="button" id="importLibraryButton">
         Import
@@ -751,17 +857,25 @@ button {
 
     </div>
 
-    <div class="alphabet" id="alphabet"></div>
+
+    <div class="alphabet" id="alphabet">
+    </div>
+
 
     <div class="library-info">
 
       <span>
-        <b id="selectedCountLibrary">0</b>
+        <b id="selectedCountLibrary">
+          0
+        </b>
         selected
       </span>
 
+
       <span>
-        <b id="libraryCount">0</b>
+        <b id="libraryCount">
+          0
+        </b>
         total
       </span>
 
@@ -769,10 +883,17 @@ button {
 
   </div>
 
-  <div class="word-list" id="wordList"></div>
+
+  <div class="word-list" id="wordList">
+  </div>
 
 </section>
 
+
+
+<!-- =========================
+     ADD / EDIT
+========================= -->
 
 <section class="screen" id="addScreen">
 
@@ -782,15 +903,18 @@ button {
       ←
     </button>
 
+
     <div class="page-title" id="formTitle">
       Add Word
     </div>
+
 
     <button class="button icon-button homeButton">
       ⌂
     </button>
 
   </header>
+
 
   <div class="form-wrap">
 
@@ -800,6 +924,7 @@ button {
         Word
       </label>
 
+
       <input
         class="input"
         id="wordInput"
@@ -808,9 +933,11 @@ button {
         autocomplete="off"
       >
 
+
       <label class="label" for="pronunciationInput">
         Pronunciation
       </label>
+
 
       <input
         class="input"
@@ -820,9 +947,11 @@ button {
         autocomplete="off"
       >
 
+
       <label class="label" for="definitionInput">
         Definition
       </label>
+
 
       <textarea
         class="textarea"
@@ -830,9 +959,11 @@ button {
         placeholder="Example: to become less intense"
       ></textarea>
 
+
       <label class="label" for="exampleInput">
         Example Sentence
       </label>
+
 
       <textarea
         class="textarea"
@@ -840,11 +971,13 @@ button {
         placeholder="Example: The storm began to abate after midnight."
       ></textarea>
 
+
       <div class="form-buttons">
 
         <button class="button primary" id="saveWordButton">
           Save Word
         </button>
+
 
         <button class="button" id="cancelWordButton">
           Cancel
@@ -859,6 +992,11 @@ button {
 </section>
 
 
+
+<!-- =========================
+     IMPORT
+========================= -->
+
 <section class="screen" id="importScreen">
 
   <header class="topbar">
@@ -867,15 +1005,18 @@ button {
       ←
     </button>
 
+
     <div class="page-title">
       Import Words
     </div>
+
 
     <button class="button icon-button homeButton">
       ⌂
     </button>
 
   </header>
+
 
   <div class="form-wrap">
 
@@ -885,6 +1026,7 @@ button {
         Paste your words
       </label>
 
+
       <textarea
         class="textarea"
         id="importInput"
@@ -892,22 +1034,27 @@ button {
         placeholder="Paste one word per line..."
       ></textarea>
 
+
       <div class="import-note">
         Use a vertical bar between each part:
       </div>
 
+
       <div class="import-example">Abate | uh-BAYT | to become less intense | The storm began to abate.
 Cogent | KOH-junt | clear and convincing | She gave a cogent argument.</div>
+
 
       <div class="import-note">
         The example sentence is optional.
       </div>
+
 
       <div class="form-buttons">
 
         <button class="button primary" id="importButton">
           Import
         </button>
+
 
         <button class="button" id="cancelImportButton">
           Cancel
@@ -922,40 +1069,54 @@ Cogent | KOH-junt | clear and convincing | She gave a cogent argument.</div>
 </section>
 
 
-<div class="toast" id="toast"></div>
+
+<div class="toast" id="toast">
+</div>
+
 
 
 <script>
 
-/* =========================
+/* =================================================
    STORAGE
-========================= */
+================================================= */
 
-const LIBRARY_KEY = "customWordLibrary_v1";
-const SELECTED_KEY = "customWordLibrary_selected_v1";
-const DONT_KNOW_KEY = "customWordLibrary_dontKnow_v1";
+const LIBRARY_KEY =
+  "customWordLibrary_v2";
+
+const SELECTED_KEY =
+  "customWordLibrary_selected_v2";
+
+const DONT_KNOW_KEY =
+  "customWordLibrary_dontKnow_v2";
 
 
-let words = JSON.parse(
-  localStorage.getItem(LIBRARY_KEY) || "[]"
-);
-
-let selectedIDs = new Set(
+let words =
   JSON.parse(
-    localStorage.getItem(SELECTED_KEY) || "[]"
-  )
-);
-
-let dontKnowIDs = new Set(
-  JSON.parse(
-    localStorage.getItem(DONT_KNOW_KEY) || "[]"
-  )
-);
+    localStorage.getItem(LIBRARY_KEY) || "[]"
+  );
 
 
-/* =========================
-   HELPERS
-========================= */
+let selectedIDs =
+  new Set(
+    JSON.parse(
+      localStorage.getItem(SELECTED_KEY) || "[]"
+    )
+  );
+
+
+let dontKnowIDs =
+  new Set(
+    JSON.parse(
+      localStorage.getItem(DONT_KNOW_KEY) || "[]"
+    )
+  );
+
+
+
+/* =================================================
+   BASIC HELPERS
+================================================= */
 
 const $ = selector =>
   document.querySelector(selector);
@@ -971,44 +1132,40 @@ const screens = [
 ];
 
 
-let previousScreen = "homeScreen";
-let editingID = null;
-let formReturnScreen = "libraryScreen";
-let importReturnScreen = "libraryScreen";
+let previousScreen =
+  "homeScreen";
+
+
+let formReturnScreen =
+  "libraryScreen";
+
+
+let importReturnScreen =
+  "libraryScreen";
+
+
+let editingID =
+  null;
+
 
 
 function showScreen(id) {
 
   screens.forEach(screen => {
+
     screen.classList.toggle(
       "active",
       screen.id === id
     );
+
   });
 
-  window.scrollTo(0, 0);
+  window.scrollTo(
+    0,
+    0
+  );
 }
 
-
-function saveAll() {
-
-  localStorage.setItem(
-    LIBRARY_KEY,
-    JSON.stringify(words)
-  );
-
-  localStorage.setItem(
-    SELECTED_KEY,
-    JSON.stringify([...selectedIDs])
-  );
-
-  localStorage.setItem(
-    DONT_KNOW_KEY,
-    JSON.stringify([...dontKnowIDs])
-  );
-
-  updateCounts();
-}
 
 
 function makeID() {
@@ -1017,7 +1174,9 @@ function makeID() {
     window.crypto &&
     crypto.randomUUID
   ) {
+
     return crypto.randomUUID();
+
   }
 
   return (
@@ -1027,22 +1186,86 @@ function makeID() {
 }
 
 
+
 function sortWords() {
 
-  words.sort((a, b) =>
-    a.word.localeCompare(
-      b.word,
-      undefined,
-      { sensitivity: "base" }
-    )
+  words.sort(
+    (a, b) =>
+      a.word.localeCompare(
+        b.word,
+        undefined,
+        {
+          sensitivity: "base"
+        }
+      )
   );
+
 }
 
 
-function sanitizeStoredData() {
+
+function saveAll() {
+
+  localStorage.setItem(
+    LIBRARY_KEY,
+    JSON.stringify(words)
+  );
+
+
+  localStorage.setItem(
+    SELECTED_KEY,
+    JSON.stringify(
+      [...selectedIDs]
+    )
+  );
+
+
+  localStorage.setItem(
+    DONT_KNOW_KEY,
+    JSON.stringify(
+      [...dontKnowIDs]
+    )
+  );
+
+
+  updateCounts();
+
+}
+
+
+
+function updateCounts() {
+
+  $("#totalCount").textContent =
+    words.length;
+
+
+  $("#libraryCount").textContent =
+    words.length;
+
+
+  $("#selectedCountHome").textContent =
+    selectedIDs.size;
+
+
+  $("#selectedCountLibrary").textContent =
+    selectedIDs.size;
+
+
+  $("#dontKnowCountHome").textContent =
+    dontKnowIDs.size;
+
+}
+
+
+
+function cleanSavedIDs() {
 
   const validIDs =
-    new Set(words.map(item => item.id));
+    new Set(
+      words.map(item => item.id)
+    );
+
 
   selectedIDs =
     new Set(
@@ -1051,6 +1274,7 @@ function sanitizeStoredData() {
       )
     );
 
+
   dontKnowIDs =
     new Set(
       [...dontKnowIDs].filter(
@@ -1058,49 +1282,59 @@ function sanitizeStoredData() {
       )
     );
 
+
   saveAll();
+
 }
+
+
+
+/* =================================================
+   TOAST
+================================================= */
+
+let toastTimer;
 
 
 function showToast(message) {
 
-  const toast = $("#toast");
+  const toast =
+    $("#toast");
 
-  toast.textContent = message;
 
-  toast.classList.add("show");
+  toast.textContent =
+    message;
 
-  clearTimeout(showToast.timer);
 
-  showToast.timer =
-    setTimeout(() => {
-      toast.classList.remove("show");
-    }, 1400);
+  toast.classList.add(
+    "show"
+  );
+
+
+  clearTimeout(
+    toastTimer
+  );
+
+
+  toastTimer =
+    setTimeout(
+      () => {
+
+        toast.classList.remove(
+          "show"
+        );
+
+      },
+      1400
+    );
+
 }
 
 
-function updateCounts() {
 
-  $("#totalCount").textContent =
-    words.length;
-
-  $("#libraryCount").textContent =
-    words.length;
-
-  $("#selectedCountHome").textContent =
-    selectedIDs.size;
-
-  $("#selectedCountLibrary").textContent =
-    selectedIDs.size;
-
-  $("#dontKnowCountHome").textContent =
-    dontKnowIDs.size;
-}
-
-
-/* =========================
-   SECURE RANDOM SHUFFLE
-========================= */
+/* =================================================
+   RANDOMIZATION
+================================================= */
 
 function secureRandomInteger(max) {
 
@@ -1108,82 +1342,140 @@ function secureRandomInteger(max) {
     return 0;
   }
 
+
   const maxUint =
     0x100000000;
 
+
   const limit =
-    Math.floor(maxUint / max) * max;
+    Math.floor(
+      maxUint / max
+    ) * max;
+
 
   const array =
     new Uint32Array(1);
 
+
   let value;
 
-  do {
-    crypto.getRandomValues(array);
-    value = array[0];
-  }
-  while (value >= limit);
 
-  return value % max;
+  do {
+
+    crypto.getRandomValues(
+      array
+    );
+
+    value =
+      array[0];
+
+  }
+  while (
+    value >= limit
+  );
+
+
+  return (
+    value % max
+  );
+
 }
+
 
 
 function shuffle(array) {
 
-  const result = [...array];
+  const result =
+    [...array];
+
 
   for (
-    let i = result.length - 1;
+    let i =
+      result.length - 1;
+
     i > 0;
+
     i--
   ) {
 
     const j =
-      secureRandomInteger(i + 1);
+      secureRandomInteger(
+        i + 1
+      );
+
 
     [
       result[i],
       result[j]
-    ] = [
+    ] =
+    [
       result[j],
       result[i]
     ];
+
   }
 
+
   return result;
+
 }
 
 
-/* =========================
-   STUDY MODE
-========================= */
+
+/* =================================================
+   STUDY STATE
+================================================= */
 
 let randomBag = [];
-let currentID = null;
+
+let currentID =
+  null;
+
 
 let history = [];
-let historyPosition = -1;
+
+let historyPosition =
+  -1;
+
 
 
 function getWordByID(id) {
 
   return words.find(
-    item => item.id === id
+    item =>
+      item.id === id
   );
+
 }
 
 
-function rebuildBag() {
+
+function rebuildRandomBag() {
 
   randomBag =
     shuffle(
+
       words
-        .filter(item =>
-          selectedIDs.has(item.id)
+
+        .filter(
+          item =>
+            selectedIDs.has(
+              item.id
+            )
         )
-        .map(item => item.id)
+
+        .map(
+          item =>
+            item.id
+        )
+
     );
+
+
+  /*
+  Prevent immediate repetition
+  when a new shuffled deck begins.
+  */
 
   if (
     randomBag.length > 1 &&
@@ -1196,54 +1488,81 @@ function rebuildBag() {
     const last =
       randomBag.length - 1;
 
+
     [
       randomBag[last],
       randomBag[last - 1]
-    ] = [
+    ] =
+    [
       randomBag[last - 1],
       randomBag[last]
     ];
+
   }
+
 }
 
 
+
+/* =================================================
+   NEXT RANDOM WORD
+
+   IMPORTANT:
+   This displays ONLY the word screen.
+   No definition is shown here.
+================================================= */
+
 function nextRandomWord() {
 
-  if (words.length === 0) {
+  if (
+    words.length === 0
+  ) {
 
     showToast(
       "Add a word first"
     );
+
 
     openAddScreen(
       "homeScreen"
     );
 
     return;
+
   }
 
-  if (selectedIDs.size === 0) {
+
+  if (
+    selectedIDs.size === 0
+  ) {
 
     showToast(
       "Select at least one word"
     );
+
 
     openLibrary(
       "homeScreen"
     );
 
     return;
+
   }
 
 
   randomBag =
     randomBag.filter(
-      id => selectedIDs.has(id)
+      id =>
+        selectedIDs.has(id)
     );
 
 
-  if (randomBag.length === 0) {
-    rebuildBag();
+  if (
+    randomBag.length === 0
+  ) {
+
+    rebuildRandomBag();
+
   }
 
 
@@ -1257,22 +1576,40 @@ function nextRandomWord() {
       historyPosition + 1
     );
 
-  history.push(currentID);
+
+  history.push(
+    currentID
+  );
+
 
   historyPosition =
     history.length - 1;
 
 
-  displayCurrentWord();
+  displayWordOnly();
 
-  showScreen("wordScreen");
+
+  showScreen(
+    "wordScreen"
+  );
+
 }
 
 
-function displayCurrentWord() {
+
+/* =================================================
+   DISPLAY WORD ONLY
+
+   NO DEFINITION IS DISPLAYED HERE.
+================================================= */
+
+function displayWordOnly() {
 
   const item =
-    getWordByID(currentID);
+    getWordByID(
+      currentID
+    );
+
 
   if (!item) {
     return;
@@ -1285,19 +1622,33 @@ function displayCurrentWord() {
 
   $("#studyPronunciation").textContent =
     item.pronunciation
-      ? "(" + item.pronunciation + ")"
+      ? "(" +
+        item.pronunciation +
+        ")"
       : "";
 
 
   $("#progressNumber").textContent =
     historyPosition + 1;
+
 }
 
+
+
+/* =================================================
+   SHOW DEFINITION
+
+   This ONLY happens after tapping
+   the word screen.
+================================================= */
 
 function showDefinition() {
 
   const item =
-    getWordByID(currentID);
+    getWordByID(
+      currentID
+    );
+
 
   if (!item) {
     return;
@@ -1310,7 +1661,9 @@ function showDefinition() {
 
   $("#definitionPronunciation").textContent =
     item.pronunciation
-      ? "(" + item.pronunciation + ")"
+      ? "(" +
+        item.pronunciation +
+        ")"
       : "";
 
 
@@ -1319,38 +1672,68 @@ function showDefinition() {
 
 
   $("#exampleText").textContent =
-    item.example ||
-    "No example sentence has been added for this word.";
+    item.example
+      ? item.example
+      : "No example sentence has been added for this word.";
 
 
   $("#exampleText")
     .classList
-    .remove("show");
+    .remove(
+      "show"
+    );
 
 
-  showScreen("definitionScreen");
+  showScreen(
+    "definitionScreen"
+  );
+
 }
 
 
+
+/* =================================================
+   BACK / FORWARD
+================================================= */
+
 function goBack() {
 
-  if (historyPosition <= 0) {
+  if (
+    historyPosition <= 0
+  ) {
 
     showToast(
       "No earlier word"
     );
 
     return;
+
   }
 
 
   historyPosition--;
 
-  currentID =
-    history[historyPosition];
 
-  showDefinition();
+  currentID =
+    history[
+      historyPosition
+    ];
+
+
+  /*
+  Back returns to the word first,
+  not directly to its definition.
+  */
+
+  displayWordOnly();
+
+
+  showScreen(
+    "wordScreen"
+  );
+
 }
+
 
 
 function goForward() {
@@ -1362,29 +1745,59 @@ function goForward() {
 
     historyPosition++;
 
-    currentID =
-      history[historyPosition];
 
-    showDefinition();
+    currentID =
+      history[
+        historyPosition
+      ];
+
+
+    /*
+    Forward also shows the word first.
+    */
+
+    displayWordOnly();
+
+
+    showScreen(
+      "wordScreen"
+    );
+
 
     return;
+
   }
 
+
   nextRandomWord();
+
 }
 
 
-/* =========================
+
+/* =================================================
    ADD / EDIT WORD
-========================= */
+================================================= */
 
-function clearForm() {
+function clearWordForm() {
 
-  $("#wordInput").value = "";
-  $("#pronunciationInput").value = "";
-  $("#definitionInput").value = "";
-  $("#exampleInput").value = "";
+  $("#wordInput").value =
+    "";
+
+
+  $("#pronunciationInput").value =
+    "";
+
+
+  $("#definitionInput").value =
+    "";
+
+
+  $("#exampleInput").value =
+    "";
+
 }
+
 
 
 function openAddScreen(
@@ -1395,9 +1808,12 @@ function openAddScreen(
   formReturnScreen =
     returnScreen;
 
-  editingID = id;
 
-  clearForm();
+  editingID =
+    id;
+
+
+  clearWordForm();
 
 
   if (id) {
@@ -1405,45 +1821,62 @@ function openAddScreen(
     const item =
       getWordByID(id);
 
+
     if (!item) {
       return;
     }
 
+
     $("#formTitle").textContent =
       "Edit Word";
+
 
     $("#saveWordButton").textContent =
       "Save Changes";
 
+
     $("#wordInput").value =
       item.word;
+
 
     $("#pronunciationInput").value =
       item.pronunciation || "";
 
+
     $("#definitionInput").value =
       item.definition || "";
+
 
     $("#exampleInput").value =
       item.example || "";
 
-  } else {
+  }
+
+  else {
 
     $("#formTitle").textContent =
       "Add Word";
 
+
     $("#saveWordButton").textContent =
       "Save Word";
+
   }
 
 
-  showScreen("addScreen");
+  showScreen(
+    "addScreen"
+  );
+
 
   setTimeout(
-    () => $("#wordInput").focus(),
+    () =>
+      $("#wordInput").focus(),
     100
   );
+
 }
+
 
 
 function saveWord() {
@@ -1453,15 +1886,18 @@ function saveWord() {
       .value
       .trim();
 
+
   const pronunciation =
     $("#pronunciationInput")
       .value
       .trim();
 
+
   const definition =
     $("#definitionInput")
       .value
       .trim();
+
 
   const example =
     $("#exampleInput")
@@ -1476,6 +1912,7 @@ function saveWord() {
     );
 
     return;
+
   }
 
 
@@ -1486,69 +1923,123 @@ function saveWord() {
     );
 
     return;
+
   }
 
 
   if (editingID) {
 
     const item =
-      getWordByID(editingID);
+      getWordByID(
+        editingID
+      );
+
 
     if (!item) {
       return;
     }
 
-    item.word = word;
-    item.pronunciation = pronunciation;
-    item.definition = definition;
-    item.example = example;
+
+    item.word =
+      word;
+
+
+    item.pronunciation =
+      pronunciation;
+
+
+    item.definition =
+      definition;
+
+
+    item.example =
+      example;
+
 
     showToast(
       "Word updated"
     );
 
-  } else {
+  }
 
-    const newItem = {
-      id: makeID(),
-      word,
-      pronunciation,
-      definition,
-      example
+  else {
+
+    const item = {
+
+      id:
+        makeID(),
+
+      word:
+        word,
+
+      pronunciation:
+        pronunciation,
+
+      definition:
+        definition,
+
+      example:
+        example
+
     };
 
-    words.push(newItem);
+
+    words.push(
+      item
+    );
+
+
+    /*
+    New words automatically
+    participate in study mode.
+    */
 
     selectedIDs.add(
-      newItem.id
+      item.id
     );
+
 
     showToast(
       "Word added"
     );
+
   }
 
 
   sortWords();
 
-  randomBag = [];
+
+  randomBag =
+    [];
+
 
   saveAll();
 
+
   renderLibrary();
 
-  editingID = null;
+
+  editingID =
+    null;
+
 
   showScreen(
     formReturnScreen
   );
+
 }
 
+
+
+/* =================================================
+   DELETE WORD
+================================================= */
 
 function deleteWord(id) {
 
   const item =
     getWordByID(id);
+
 
   if (!item) {
     return;
@@ -1570,37 +2061,62 @@ function deleteWord(id) {
 
   words =
     words.filter(
-      word => word.id !== id
+      word =>
+        word.id !== id
     );
 
-  selectedIDs.delete(id);
 
-  dontKnowIDs.delete(id);
+  selectedIDs.delete(
+    id
+  );
+
+
+  dontKnowIDs.delete(
+    id
+  );
+
 
   randomBag =
     randomBag.filter(
-      wordID => wordID !== id
+      wordID =>
+        wordID !== id
     );
+
 
   history =
     history.filter(
-      wordID => wordID !== id
+      wordID =>
+        wordID !== id
     );
+
+
+  if (
+    currentID === id
+  ) {
+
+    currentID =
+      null;
+
+  }
 
 
   saveAll();
 
+
   renderLibrary();
+
 
   showToast(
     "Word deleted"
   );
+
 }
 
 
-/* =========================
+
+/* =================================================
    IMPORT
-========================= */
+================================================= */
 
 function openImportScreen(
   returnScreen = "libraryScreen"
@@ -1609,13 +2125,17 @@ function openImportScreen(
   importReturnScreen =
     returnScreen;
 
+
   $("#importInput").value =
     "";
+
 
   showScreen(
     "importScreen"
   );
+
 }
+
 
 
 function importWords() {
@@ -1633,170 +2153,258 @@ function importWords() {
     );
 
     return;
+
   }
 
 
   const lines =
     raw
+
       .split("\n")
-      .map(line => line.trim())
-      .filter(Boolean);
+
+      .map(
+        line =>
+          line.trim()
+      )
+
+      .filter(
+        Boolean
+      );
 
 
-  let added = 0;
-  let skipped = 0;
+  let added =
+    0;
 
 
-  lines.forEach(line => {
-
-    const parts =
-      line
-        .split("|")
-        .map(part => part.trim());
+  let skipped =
+    0;
 
 
-    const word =
-      parts[0] || "";
+  lines.forEach(
+    line => {
 
-    const pronunciation =
-      parts[1] || "";
+      const parts =
+        line
 
-    const definition =
-      parts[2] || "";
+          .split("|")
 
-    const example =
-      parts.slice(3).join("|").trim();
+          .map(
+            part =>
+              part.trim()
+          );
 
 
-    if (
-      !word ||
-      !definition
-    ) {
+      const word =
+        parts[0] || "";
 
-      skipped++;
-      return;
+
+      const pronunciation =
+        parts[1] || "";
+
+
+      const definition =
+        parts[2] || "";
+
+
+      const example =
+        parts
+          .slice(3)
+          .join("|")
+          .trim();
+
+
+      if (
+        !word ||
+        !definition
+      ) {
+
+        skipped++;
+
+        return;
+
+      }
+
+
+      const item = {
+
+        id:
+          makeID(),
+
+        word:
+          word,
+
+        pronunciation:
+          pronunciation,
+
+        definition:
+          definition,
+
+        example:
+          example
+
+      };
+
+
+      words.push(
+        item
+      );
+
+
+      selectedIDs.add(
+        item.id
+      );
+
+
+      added++;
+
     }
-
-
-    const item = {
-      id: makeID(),
-      word,
-      pronunciation,
-      definition,
-      example
-    };
-
-
-    words.push(item);
-
-    selectedIDs.add(
-      item.id
-    );
-
-    added++;
-  });
+  );
 
 
   sortWords();
 
-  randomBag = [];
+
+  randomBag =
+    [];
+
 
   saveAll();
+
 
   renderLibrary();
 
 
-  if (added > 0) {
+  if (
+    added > 0
+  ) {
 
     showToast(
       added +
       " word" +
-      (added === 1 ? "" : "s") +
+      (
+        added === 1
+          ? ""
+          : "s"
+      ) +
       " imported"
     );
+
 
     showScreen(
       importReturnScreen
     );
 
-  } else {
+  }
+
+  else {
 
     showToast(
       "No valid words found"
     );
+
   }
+
 }
 
 
-/* =========================
+
+/* =================================================
    LIBRARY
-========================= */
+================================================= */
 
 function openLibrary(
-  returnScreen = "homeScreen"
+  returnScreen =
+    "homeScreen"
 ) {
 
   previousScreen =
     returnScreen;
 
+
   renderLibrary();
+
 
   showScreen(
     "libraryScreen"
   );
+
 }
 
+
+
+/* =================================================
+   ALPHABET BAR
+================================================= */
 
 function buildAlphabet() {
 
   const alphabet =
     $("#alphabet");
 
-  alphabet.innerHTML = "";
+
+  alphabet.innerHTML =
+    "";
 
 
-  "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
-    .split("")
-    .forEach(letter => {
-
-      const button =
-        document.createElement(
-          "button"
-        );
-
-      button.className =
-        "letter-button";
-
-      button.textContent =
-        letter;
+  const letters =
+    "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
 
 
-      button.addEventListener(
-        "click",
-        () => {
+  for (
+    const letter of letters
+  ) {
 
-          const target =
-            document.getElementById(
-              "letter-" + letter
-            );
+    const button =
+      document.createElement(
+        "button"
+      );
 
-          if (target) {
 
-            target.scrollIntoView({
-              behavior: "smooth",
-              block: "start"
-            });
-          }
+    button.className =
+      "letter-button";
+
+
+    button.textContent =
+      letter;
+
+
+    button.addEventListener(
+      "click",
+      () => {
+
+        const target =
+          document.getElementById(
+            "letter-" +
+            letter
+          );
+
+
+        if (target) {
+
+          target.scrollIntoView({
+            behavior: "smooth",
+            block: "start"
+          });
+
         }
-      );
+
+      }
+    );
 
 
-      alphabet.appendChild(
-        button
-      );
-    });
+    alphabet.appendChild(
+      button
+    );
+
+  }
+
 }
 
+
+
+/* =================================================
+   SELECT / DESELECT
+================================================= */
 
 function setSelected(
   id,
@@ -1805,9 +2413,19 @@ function setSelected(
 ) {
 
   if (value) {
-    selectedIDs.add(id);
-  } else {
-    selectedIDs.delete(id);
+
+    selectedIDs.add(
+      id
+    );
+
+  }
+
+  else {
+
+    selectedIDs.delete(
+      id
+    );
+
   }
 
 
@@ -1818,29 +2436,45 @@ function setSelected(
       value
     );
 
+
     const checkbox =
       row.querySelector(
         ".checkbox"
       );
 
+
     if (checkbox) {
-      checkbox.checked = value;
+
+      checkbox.checked =
+        value;
+
     }
+
   }
 
 
-  randomBag = [];
+  randomBag =
+    [];
+
 
   saveAll();
+
 }
 
+
+
+/* =================================================
+   RENDER LIBRARY
+================================================= */
 
 function renderLibrary() {
 
   sortWords();
 
+
   const list =
     $("#wordList");
+
 
   const search =
     $("#searchInput")
@@ -1849,24 +2483,37 @@ function renderLibrary() {
       .toLowerCase();
 
 
-  list.innerHTML = "";
+  list.innerHTML =
+    "";
 
 
-  if (words.length === 0) {
+  if (
+    words.length === 0
+  ) {
 
     list.innerHTML = `
       <div class="empty-state">
-        <strong>Your library is empty</strong>
+
+        <strong>
+          Your library is empty
+        </strong>
+
         Tap “Add” to create your first word.
+
       </div>
     `;
 
+
     updateCounts();
+
+
     return;
+
   }
 
 
-  let lastLetter = "";
+  let lastLetter =
+    "";
 
 
   words.forEach(
@@ -1876,18 +2523,22 @@ function renderLibrary() {
         (
           item.word +
           " " +
-          item.pronunciation +
+          (item.pronunciation || "") +
           " " +
-          item.definition
+          (item.definition || "")
         )
-          .toLowerCase();
+        .toLowerCase();
 
 
       if (
         search &&
-        !searchable.includes(search)
+        !searchable.includes(
+          search
+        )
       ) {
+
         return;
+
       }
 
 
@@ -1899,7 +2550,8 @@ function renderLibrary() {
 
       if (
         !search &&
-        firstLetter !== lastLetter
+        firstLetter !==
+          lastLetter
       ) {
 
         const heading =
@@ -1907,21 +2559,28 @@ function renderLibrary() {
             "div"
           );
 
+
         heading.className =
           "letter-heading";
 
+
         heading.id =
-          "letter-" + firstLetter;
+          "letter-" +
+          firstLetter;
+
 
         heading.textContent =
           firstLetter;
+
 
         list.appendChild(
           heading
         );
 
+
         lastLetter =
           firstLetter;
+
       }
 
 
@@ -1930,19 +2589,25 @@ function renderLibrary() {
           "div"
         );
 
+
       row.className =
         "word-row";
+
 
       row.dataset.id =
         item.id;
 
 
       if (
-        selectedIDs.has(item.id)
+        selectedIDs.has(
+          item.id
+        )
       ) {
+
         row.classList.add(
           "selected"
         );
+
       }
 
 
@@ -1951,11 +2616,14 @@ function renderLibrary() {
           "div"
         );
 
+
       number.className =
         "word-number";
 
+
       number.textContent =
         index + 1;
+
 
 
       const main =
@@ -1963,8 +2631,10 @@ function renderLibrary() {
           "div"
         );
 
+
       main.className =
         "word-main";
+
 
 
       const title =
@@ -1972,33 +2642,44 @@ function renderLibrary() {
           "div"
         );
 
+
       title.className =
         "word-name";
 
 
-      title.textContent =
-        item.word;
+      title.appendChild(
+        document.createTextNode(
+          item.word
+        )
+      );
 
 
-      if (item.pronunciation) {
+      if (
+        item.pronunciation
+      ) {
 
         const pron =
           document.createElement(
             "span"
           );
 
+
         pron.className =
           "word-pron";
+
 
         pron.textContent =
           "(" +
           item.pronunciation +
           ")";
 
+
         title.appendChild(
           pron
         );
+
       }
+
 
 
       const preview =
@@ -2006,11 +2687,14 @@ function renderLibrary() {
           "div"
         );
 
+
       preview.className =
         "word-def-preview";
 
+
       preview.textContent =
         item.definition;
+
 
 
       const actions =
@@ -2018,8 +2702,10 @@ function renderLibrary() {
           "div"
         );
 
+
       actions.className =
         "word-detail-actions";
+
 
 
       const editButton =
@@ -2027,8 +2713,10 @@ function renderLibrary() {
           "button"
         );
 
+
       editButton.className =
         "small-button";
+
 
       editButton.textContent =
         "Edit";
@@ -2040,12 +2728,15 @@ function renderLibrary() {
 
           event.stopPropagation();
 
+
           openAddScreen(
             "libraryScreen",
             item.id
           );
+
         }
       );
+
 
 
       const deleteButton =
@@ -2053,8 +2744,10 @@ function renderLibrary() {
           "button"
         );
 
+
       deleteButton.className =
         "small-button";
+
 
       deleteButton.textContent =
         "Delete";
@@ -2066,33 +2759,41 @@ function renderLibrary() {
 
           event.stopPropagation();
 
+
           deleteWord(
             item.id
           );
+
         }
       );
+
 
 
       actions.appendChild(
         editButton
       );
 
+
       actions.appendChild(
         deleteButton
       );
+
 
 
       main.appendChild(
         title
       );
 
+
       main.appendChild(
         preview
       );
 
+
       main.appendChild(
         actions
       );
+
 
 
       const checkbox =
@@ -2100,11 +2801,14 @@ function renderLibrary() {
           "input"
         );
 
+
       checkbox.type =
         "checkbox";
 
+
       checkbox.className =
         "checkbox";
+
 
       checkbox.checked =
         selectedIDs.has(
@@ -2121,48 +2825,63 @@ function renderLibrary() {
             checkbox.checked,
             row
           );
+
         }
       );
+
 
 
       row.appendChild(
         number
       );
 
+
       row.appendChild(
         main
       );
+
 
       row.appendChild(
         checkbox
       );
 
 
+
       row.addEventListener(
         "pointerdown",
         event => {
 
-          if (!dragMode) {
+          if (
+            !dragMode
+          ) {
+
             return;
+
           }
+
 
           event.preventDefault();
 
+
           dragInProgress =
             true;
+
 
           dragSelectionValue =
             !selectedIDs.has(
               item.id
             );
 
+
           setSelected(
             item.id,
             dragSelectionValue,
             row
           );
+
         }
       );
+
 
 
       row.addEventListener(
@@ -2179,7 +2898,9 @@ function renderLibrary() {
               dragSelectionValue,
               row
             );
+
           }
+
         }
       );
 
@@ -2187,31 +2908,51 @@ function renderLibrary() {
       list.appendChild(
         row
       );
-    });
+
+    }
+  );
 
 
-  if (!list.children.length) {
+  if (
+    !list.children.length
+  ) {
 
     list.innerHTML = `
       <div class="empty-state">
-        <strong>No words found</strong>
+
+        <strong>
+          No words found
+        </strong>
+
         Try a different search.
+
       </div>
     `;
+
   }
 
 
   updateCounts();
+
 }
 
 
-/* =========================
-   DRAG SELECT
-========================= */
 
-let dragMode = false;
-let dragInProgress = false;
-let dragSelectionValue = true;
+/* =================================================
+   DRAG SELECT
+================================================= */
+
+let dragMode =
+  false;
+
+
+let dragInProgress =
+  false;
+
+
+let dragSelectionValue =
+  true;
+
 
 
 function toggleDragMode() {
@@ -2240,23 +2981,33 @@ function toggleDragMode() {
       ? "Drag across words to select"
       : "Normal scrolling restored"
   );
+
 }
+
 
 
 document.addEventListener(
   "pointerup",
   () => {
-    dragInProgress = false;
+
+    dragInProgress =
+      false;
+
   }
 );
+
 
 
 document.addEventListener(
   "pointercancel",
   () => {
-    dragInProgress = false;
+
+    dragInProgress =
+      false;
+
   }
 );
+
 
 
 document.addEventListener(
@@ -2268,7 +3019,9 @@ document.addEventListener(
       !dragInProgress ||
       event.pointerType !== "touch"
     ) {
+
       return;
+
     }
 
 
@@ -2280,9 +3033,10 @@ document.addEventListener(
 
 
     const row =
-      element?.closest(
-        ".word-row"
-      );
+      element
+        ?.closest(
+          ".word-row"
+        );
 
 
     if (!row) {
@@ -2295,42 +3049,67 @@ document.addEventListener(
       dragSelectionValue,
       row
     );
+
   }
 );
 
 
-/* =========================
-   BUTTONS
-========================= */
+
+/* =================================================
+   BUTTON EVENTS
+================================================= */
+
+
+/* HOME — START */
 
 $("#beginButton")
   .addEventListener(
     "click",
-    nextRandomWord
+    () => {
+
+      nextRandomWord();
+
+    }
   );
 
+
+
+/* HOME — LIBRARY */
 
 $("#libraryButtonHome")
   .addEventListener(
     "click",
     () => {
+
       openLibrary(
         "homeScreen"
       );
+
     }
   );
 
+
+
+/* STUDY — LIBRARY */
 
 $("#studyLibraryButton")
   .addEventListener(
     "click",
-    () => {
+    event => {
+
+      event.stopPropagation();
+
+
       openLibrary(
         "wordScreen"
       );
+
     }
   );
 
+
+
+/* DEFINITION — LIBRARY */
 
 $("#definitionLibraryButton")
   .addEventListener(
@@ -2339,26 +3118,50 @@ $("#definitionLibraryButton")
 
       event.stopPropagation();
 
+
       openLibrary(
         "definitionScreen"
       );
+
     }
   );
 
 
+
+/* =================================================
+   STUDY TAP BEHAVIOR
+
+   WORD SCREEN:
+   Tap -> definition
+
+   DEFINITION SCREEN:
+   Tap -> next random word
+================================================= */
+
 $("#wordTapArea")
   .addEventListener(
     "click",
-    showDefinition
+    () => {
+
+      showDefinition();
+
+    }
   );
 
 
 $("#definitionTapArea")
   .addEventListener(
     "click",
-    nextRandomWord
+    () => {
+
+      nextRandomWord();
+
+    }
   );
 
+
+
+/* BACK */
 
 $("#backButton")
   .addEventListener(
@@ -2367,10 +3170,15 @@ $("#backButton")
 
       event.stopPropagation();
 
+
       goBack();
+
     }
   );
 
+
+
+/* FORWARD */
 
 $("#forwardButton")
   .addEventListener(
@@ -2379,10 +3187,15 @@ $("#forwardButton")
 
       event.stopPropagation();
 
+
       goForward();
+
     }
   );
 
+
+
+/* EXAMPLE SENTENCE */
 
 $("#sentenceButton")
   .addEventListener(
@@ -2391,12 +3204,19 @@ $("#sentenceButton")
 
       event.stopPropagation();
 
+
       $("#exampleText")
         .classList
-        .toggle("show");
+        .toggle(
+          "show"
+        );
+
     }
   );
 
+
+
+/* SKIP */
 
 $("#skipButton")
   .addEventListener(
@@ -2405,10 +3225,15 @@ $("#skipButton")
 
       event.stopPropagation();
 
+
       nextRandomWord();
+
     }
   );
 
+
+
+/* DON'T KNOW */
 
 $("#dontKnowButton")
   .addEventListener(
@@ -2417,44 +3242,65 @@ $("#dontKnowButton")
 
       event.stopPropagation();
 
-      if (!currentID) {
+
+      if (
+        !currentID
+      ) {
+
         return;
+
       }
+
 
       dontKnowIDs.add(
         currentID
       );
 
+
       saveAll();
+
 
       showToast(
         "Marked Don't Know"
       );
 
+
       nextRandomWord();
+
     }
   );
 
+
+
+/* ALL HOME BUTTONS */
 
 document
   .querySelectorAll(
     ".homeButton"
   )
-  .forEach(button => {
+  .forEach(
+    button => {
 
-    button.addEventListener(
-      "click",
-      event => {
+      button.addEventListener(
+        "click",
+        event => {
 
-        event.stopPropagation();
+          event.stopPropagation();
 
-        showScreen(
-          "homeScreen"
-        );
-      }
-    );
-  });
 
+          showScreen(
+            "homeScreen"
+          );
+
+        }
+      );
+
+    }
+  );
+
+
+
+/* LIBRARY BACK */
 
 $("#libraryBackButton")
   .addEventListener(
@@ -2464,9 +3310,13 @@ $("#libraryBackButton")
       showScreen(
         previousScreen
       );
+
     }
   );
 
+
+
+/* ADD WORD FROM HOME */
 
 $("#addWordHome")
   .addEventListener(
@@ -2476,9 +3326,13 @@ $("#addWordHome")
       openAddScreen(
         "homeScreen"
       );
+
     }
   );
 
+
+
+/* ADD WORD FROM LIBRARY */
 
 $("#addWordLibrary")
   .addEventListener(
@@ -2488,44 +3342,67 @@ $("#addWordLibrary")
       openAddScreen(
         "libraryScreen"
       );
+
     }
   );
 
 
+
+/* SAVE WORD */
+
 $("#saveWordButton")
   .addEventListener(
     "click",
-    saveWord
+    () => {
+
+      saveWord();
+
+    }
   );
 
+
+
+/* CANCEL ADD */
 
 $("#cancelWordButton")
   .addEventListener(
     "click",
     () => {
 
-      editingID = null;
+      editingID =
+        null;
+
 
       showScreen(
         formReturnScreen
       );
+
     }
   );
 
+
+
+/* ADD SCREEN BACK */
 
 $("#addBackButton")
   .addEventListener(
     "click",
     () => {
 
-      editingID = null;
+      editingID =
+        null;
+
 
       showScreen(
         formReturnScreen
       );
+
     }
   );
 
+
+
+/* IMPORT FROM HOME */
 
 $("#importHome")
   .addEventListener(
@@ -2535,9 +3412,13 @@ $("#importHome")
       openImportScreen(
         "homeScreen"
       );
+
     }
   );
 
+
+
+/* IMPORT FROM LIBRARY */
 
 $("#importLibraryButton")
   .addEventListener(
@@ -2547,16 +3428,27 @@ $("#importLibraryButton")
       openImportScreen(
         "libraryScreen"
       );
+
     }
   );
 
 
+
+/* IMPORT BUTTON */
+
 $("#importButton")
   .addEventListener(
     "click",
-    importWords
+    () => {
+
+      importWords();
+
+    }
   );
 
+
+
+/* CANCEL IMPORT */
 
 $("#cancelImportButton")
   .addEventListener(
@@ -2566,9 +3458,13 @@ $("#cancelImportButton")
       showScreen(
         importReturnScreen
       );
+
     }
   );
 
+
+
+/* IMPORT BACK */
 
 $("#importBackButton")
   .addEventListener(
@@ -2578,40 +3474,64 @@ $("#importBackButton")
       showScreen(
         importReturnScreen
       );
+
     }
   );
 
 
+
+/* SEARCH */
+
 $("#searchInput")
   .addEventListener(
     "input",
-    renderLibrary
+    () => {
+
+      renderLibrary();
+
+    }
   );
 
+
+
+/* SELECT ALL */
 
 $("#selectAllButton")
   .addEventListener(
     "click",
     () => {
 
-      words.forEach(item => {
-        selectedIDs.add(
-          item.id
-        );
-      });
+      words.forEach(
+        item => {
 
-      randomBag = [];
+          selectedIDs.add(
+            item.id
+          );
+
+        }
+      );
+
+
+      randomBag =
+        [];
+
 
       saveAll();
 
+
       renderLibrary();
+
 
       showToast(
         "All words selected"
       );
+
     }
   );
 
+
+
+/* DESELECT ALL */
 
 $("#deselectAllButton")
   .addEventListener(
@@ -2620,33 +3540,47 @@ $("#deselectAllButton")
 
       selectedIDs.clear();
 
-      randomBag = [];
+
+      randomBag =
+        [];
+
 
       saveAll();
 
+
       renderLibrary();
+
 
       showToast(
         "All words deselected"
       );
+
     }
   );
 
 
+
+/* DRAG SELECT */
+
 $("#dragButton")
   .addEventListener(
     "click",
-    toggleDragMode
+    () => {
+
+      toggleDragMode();
+
+    }
   );
 
 
-/* =========================
+
+/* =================================================
    INITIALIZE
-========================= */
+================================================= */
 
 sortWords();
 
-sanitizeStoredData();
+cleanSavedIDs();
 
 buildAlphabet();
 
