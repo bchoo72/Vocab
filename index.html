@@ -105,6 +105,11 @@ button {
   transform: scale(.98);
 }
 
+.button:disabled {
+  opacity: .65;
+  cursor: default;
+}
+
 .primary {
   background: var(--blue);
   color: white;
@@ -1045,7 +1050,7 @@ Cogent | Clear, logical, and convincing. | She gave a cogent argument.</div>
       <div class="import-note">
         Format: Word | Definition | Optional example sentence
         <br><br>
-        Pronunciations will be added automatically.
+        Words will be imported immediately. Pronunciations will be added afterward.
       </div>
 
 
@@ -1345,7 +1350,7 @@ function showToast(message) {
         );
 
       },
-      1700
+      1900
     );
 
 }
@@ -1358,6 +1363,17 @@ function showToast(message) {
 
 async function lookupPronunciation(word) {
 
+  const controller =
+    new AbortController();
+
+
+  const timeout =
+    setTimeout(
+      () => controller.abort(),
+      6000
+    );
+
+
   try {
 
     const url =
@@ -1368,14 +1384,27 @@ async function lookupPronunciation(word) {
 
 
     const response =
-      await fetch(url);
+      await fetch(
+        url,
+        {
+          signal:
+            controller.signal
+        }
+      );
+
+
+    clearTimeout(
+      timeout
+    );
 
 
     if (!response.ok) {
+
       return {
         phonetic: "",
         audio: ""
       };
+
     }
 
 
@@ -1420,7 +1449,9 @@ async function lookupPronunciation(word) {
           );
 
 
-        if (phoneticEntry) {
+        if (
+          phoneticEntry
+        ) {
 
           phonetic =
             phoneticEntry.text || "";
@@ -1442,7 +1473,9 @@ async function lookupPronunciation(word) {
           );
 
 
-        if (audioEntry) {
+        if (
+          audioEntry
+        ) {
 
           audio =
             audioEntry.audio || "";
@@ -1459,12 +1492,24 @@ async function lookupPronunciation(word) {
       audio
     };
 
+
   } catch {
+
+    clearTimeout(
+      timeout
+    );
+
 
     return {
       phonetic: "",
       audio: ""
     };
+
+  } finally {
+
+    clearTimeout(
+      timeout
+    );
 
   }
 
@@ -1805,9 +1850,6 @@ function nextRandomWord() {
 
 /* =================================================
    WORD SCREEN
-
-   WORD + PRONUNCIATION ONLY
-   NO DEFINITION
 ================================================= */
 
 function displayWordOnly() {
@@ -1828,9 +1870,7 @@ function displayWordOnly() {
 
 
   $("#studyPronunciation").textContent =
-    item.pronunciation
-      ? item.pronunciation
-      : "";
+    item.pronunciation || "";
 
 
   $("#progressNumber").textContent =
@@ -2130,6 +2170,9 @@ async function saveWord() {
       saveButton.disabled =
         false;
 
+      saveButton.textContent =
+        "Save Word";
+
       return;
 
     }
@@ -2174,6 +2217,38 @@ async function saveWord() {
   }
 
   else {
+
+    const duplicate =
+      words.some(
+        item =>
+          item.word
+            .trim()
+            .toLowerCase() ===
+          word
+            .trim()
+            .toLowerCase()
+      );
+
+
+    if (duplicate) {
+
+      saveButton.disabled =
+        false;
+
+
+      saveButton.textContent =
+        "Save Word";
+
+
+      showToast(
+        "That word is already in your library"
+      );
+
+
+      return;
+
+    }
+
 
     const item = {
 
@@ -2221,7 +2296,7 @@ async function saveWord() {
     else {
 
       showToast(
-        "Word added — pronunciation not found"
+        "Word added"
       );
 
     }
@@ -2379,14 +2454,11 @@ async function importWords() {
 
   const lines =
     raw
-
-      .split("\n")
-
+      .split(/\r?\n/)
       .map(
         line =>
           line.trim()
       )
-
       .filter(Boolean);
 
 
@@ -2398,8 +2470,35 @@ async function importWords() {
     true;
 
 
+  importButton.textContent =
+    "Importing...";
+
+
   let added =
     0;
+
+
+  let duplicates =
+    0;
+
+
+  let invalid =
+    0;
+
+
+  const newlyAdded =
+    [];
+
+
+  const existingWords =
+    new Set(
+      words.map(
+        item =>
+          item.word
+            .trim()
+            .toLowerCase()
+      )
+    );
 
 
   for (
@@ -2408,18 +2507,9 @@ async function importWords() {
     i++
   ) {
 
-    importButton.textContent =
-      "Importing " +
-      (i + 1) +
-      " of " +
-      lines.length;
-
-
     const parts =
       lines[i]
-
         .split("|")
-
         .map(
           part =>
             part.trim()
@@ -2435,7 +2525,8 @@ async function importWords() {
 
 
     const example =
-      parts.slice(2)
+      parts
+        .slice(2)
         .join("|")
         .trim();
 
@@ -2445,15 +2536,28 @@ async function importWords() {
       !definition
     ) {
 
+      invalid++;
+
       continue;
 
     }
 
 
-    const pronunciation =
-      await lookupPronunciation(
-        word
-      );
+    const normalizedWord =
+      word.toLowerCase();
+
+
+    if (
+      existingWords.has(
+        normalizedWord
+      )
+    ) {
+
+      duplicates++;
+
+      continue;
+
+    }
 
 
     const item = {
@@ -2465,10 +2569,10 @@ async function importWords() {
         word,
 
       pronunciation:
-        pronunciation.phonetic || "",
+        "",
 
       audio:
-        pronunciation.audio || "",
+        "",
 
       definition:
         definition,
@@ -2486,6 +2590,16 @@ async function importWords() {
 
     selectedIDs.add(
       item.id
+    );
+
+
+    newlyAdded.push(
+      item
+    );
+
+
+    existingWords.add(
+      normalizedWord
     );
 
 
@@ -2516,31 +2630,211 @@ async function importWords() {
 
 
   if (
-    added > 0
+    added === 0
   ) {
 
-    showToast(
-      added +
-      " word" +
-      (
-        added === 1
-          ? ""
-          : "s"
-      ) +
-      " imported"
-    );
+    if (
+      duplicates > 0
+    ) {
+
+      showToast(
+        "Those words are already in your library"
+      );
+
+    }
+
+    else {
+
+      showToast(
+        "No valid words found"
+      );
+
+    }
 
 
-    showScreen(
-      importReturnScreen
-    );
+    return;
 
   }
 
-  else {
+
+  $("#importInput").value =
+    "";
+
+
+  showScreen(
+    importReturnScreen
+  );
+
+
+  let message =
+    added +
+    " word" +
+    (
+      added === 1
+        ? ""
+        : "s"
+    ) +
+    " imported";
+
+
+  if (
+    duplicates > 0
+  ) {
+
+    message +=
+      " · " +
+      duplicates +
+      " duplicate" +
+      (
+        duplicates === 1
+          ? ""
+          : "s"
+      ) +
+      " skipped";
+
+  }
+
+
+  showToast(
+    message
+  );
+
+
+  /*
+     Pronunciations are now added AFTER
+     the words have already been saved.
+  */
+
+  addPronunciationsInBackground(
+    newlyAdded
+  );
+
+}
+
+
+
+/* =================================================
+   BACKGROUND PRONUNCIATIONS
+================================================= */
+
+async function addPronunciationsInBackground(
+  items
+) {
+
+  if (
+    !items ||
+    items.length === 0
+  ) {
+
+    return;
+
+  }
+
+
+  const batchSize =
+    4;
+
+
+  let updated =
+    0;
+
+
+  for (
+    let i = 0;
+    i < items.length;
+    i += batchSize
+  ) {
+
+    const batch =
+      items.slice(
+        i,
+        i + batchSize
+      );
+
+
+    await Promise.all(
+
+      batch.map(
+
+        async item => {
+
+          try {
+
+            const result =
+              await lookupPronunciation(
+                item.word
+              );
+
+
+            const savedItem =
+              getWordByID(
+                item.id
+              );
+
+
+            if (!savedItem) {
+              return;
+            }
+
+
+            if (
+              result.phonetic
+            ) {
+
+              savedItem.pronunciation =
+                result.phonetic;
+
+
+              updated++;
+
+            }
+
+
+            if (
+              result.audio
+            ) {
+
+              savedItem.audio =
+                result.audio;
+
+            }
+
+          } catch {
+          }
+
+        }
+
+      )
+
+    );
+
+
+    /*
+       Save after every group of 4 so
+       pronunciation progress is preserved.
+    */
+
+    saveAll();
+
+  }
+
+
+  renderLibrary();
+
+
+  if (
+    updated > 0
+  ) {
 
     showToast(
-      "No valid words found"
+      updated +
+      " pronunciation" +
+      (
+        updated === 1
+          ? ""
+          : "s"
+      ) +
+      " added"
     );
 
   }
@@ -2580,51 +2874,86 @@ async function updateAllPronunciations() {
     0;
 
 
+  const batchSize =
+    4;
+
+
   for (
     let i = 0;
     i < words.length;
-    i++
+    i += batchSize
   ) {
+
+    const batch =
+      words.slice(
+        i,
+        i + batchSize
+      );
+
+
+    const endNumber =
+      Math.min(
+        i + batch.length,
+        words.length
+      );
+
 
     button.textContent =
       "Updating " +
-      (i + 1) +
+      endNumber +
       "/" +
       words.length;
 
 
-    const result =
-      await lookupPronunciation(
-        words[i].word
-      );
+    await Promise.all(
+
+      batch.map(
+
+        async item => {
+
+          try {
+
+            const result =
+              await lookupPronunciation(
+                item.word
+              );
 
 
-    if (
-      result.phonetic
-    ) {
+            if (
+              result.phonetic
+            ) {
 
-      words[i].pronunciation =
-        result.phonetic;
-
-
-      updated++;
-
-    }
+              item.pronunciation =
+                result.phonetic;
 
 
-    if (
-      result.audio
-    ) {
+              updated++;
 
-      words[i].audio =
-        result.audio;
+            }
 
-    }
+
+            if (
+              result.audio
+            ) {
+
+              item.audio =
+                result.audio;
+
+            }
+
+          } catch {
+          }
+
+        }
+
+      )
+
+    );
+
+
+    saveAll();
 
   }
-
-
-  saveAll();
 
 
   renderLibrary();
@@ -3433,22 +3762,12 @@ $("#definitionLibraryButton")
   );
 
 
-/*
-WORD SCREEN:
-tap = definition
-*/
-
 $("#wordTapArea")
   .addEventListener(
     "click",
     showDefinition
   );
 
-
-/*
-DEFINITION SCREEN:
-tap = next word
-*/
 
 $("#definitionTapArea")
   .addEventListener(
