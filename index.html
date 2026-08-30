@@ -1,0 +1,1210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+
+<meta
+  name="viewport"
+  content="width=device-width, initial-scale=1.0, maximum-scale=1.0,
+  user-scalable=no, viewport-fit=cover"
+>
+
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="SAT Words">
+
+<title>SAT Words</title>
+
+<style>
+:root {
+  --bg: #f6f8fc;
+  --white: #ffffff;
+  --navy: #0d245c;
+  --blue: #1263e6;
+  --light-blue: #eaf2ff;
+  --text: #0d1b3e;
+  --gray: #70798f;
+  --border: #dfe5f0;
+  --red: #d73945;
+  --red-light: #fff4f5;
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+  background: var(--bg);
+  color: var(--text);
+  font-family:
+    -apple-system,
+    BlinkMacSystemFont,
+    "SF Pro Display",
+    "Segoe UI",
+    sans-serif;
+}
+
+body {
+  overscroll-behavior: none;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+.screen {
+  display: none;
+  min-height: 100dvh;
+  padding:
+    calc(env(safe-area-inset-top) + 16px)
+    16px
+    calc(env(safe-area-inset-bottom) + 18px);
+}
+
+.screen.active {
+  display: flex;
+  flex-direction: column;
+}
+
+.topbar {
+  min-height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.title-small {
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--navy);
+}
+
+.button {
+  min-height: 44px;
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  background: var(--white);
+  color: var(--navy);
+  font-weight: 700;
+  padding: 9px 14px;
+}
+
+.icon-button {
+  width: 46px;
+  padding: 0;
+  font-size: 20px;
+}
+
+.home-main {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.home-box {
+  width: 100%;
+  max-width: 600px;
+}
+
+.home-title {
+  margin: 0;
+  color: var(--navy);
+  font-size: clamp(46px, 13vw, 76px);
+  letter-spacing: -3px;
+  line-height: 0.95;
+  font-weight: 900;
+}
+
+.home-subtitle {
+  color: var(--gray);
+  margin-top: 15px;
+  font-size: 17px;
+}
+
+.begin {
+  border: none;
+  background: transparent;
+  color: var(--blue);
+  font-size: 23px;
+  font-weight: 800;
+  padding: 28px;
+  width: 100%;
+  border-radius: 22px;
+  margin-top: 20px;
+}
+
+.begin:active {
+  background: var(--light-blue);
+}
+
+.home-stats {
+  margin-top: 15px;
+  color: var(--gray);
+  font-size: 14px;
+}
+
+.study-area {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 20px 5px;
+}
+
+.word-container {
+  width: 100%;
+  max-width: 800px;
+}
+
+.word {
+  color: var(--navy);
+  font-size: clamp(43px, 13vw, 82px);
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: -2px;
+  overflow-wrap: anywhere;
+}
+
+.pronunciation {
+  color: var(--gray);
+  font-size: 20px;
+  margin-top: 14px;
+}
+
+.definition {
+  max-width: 760px;
+  margin: 24px auto 0;
+  font-size: clamp(24px, 6vw, 38px);
+  line-height: 1.25;
+  font-weight: 700;
+}
+
+.tap-hint {
+  margin-top: 26px;
+  color: var(--gray);
+  font-size: 14px;
+}
+
+.example {
+  display: none;
+  max-width: 720px;
+  margin: 24px auto 0;
+  padding: 18px;
+  border-radius: 18px;
+  background: var(--light-blue);
+  color: #1d376d;
+  font-size: 17px;
+  line-height: 1.45;
+}
+
+.example.show {
+  display: block;
+}
+
+.definition-buttons {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.definition-buttons .button {
+  padding: 7px;
+  font-size: 14px;
+  min-height: 50px;
+}
+
+.bottom-buttons {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.skip-button {
+  color: var(--blue);
+  background: #f7faff;
+}
+
+.dont-button {
+  color: var(--red);
+  background: var(--red-light);
+  border-color: #efc9cd;
+}
+
+.progress {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 5px 10px;
+  min-width: 30px;
+  border-radius: 20px;
+  background: var(--light-blue);
+  color: var(--blue);
+  font-weight: 800;
+  font-size: 13px;
+}
+
+/* WORD LIST */
+
+.list-header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: rgba(246,248,252,.96);
+  backdrop-filter: blur(12px);
+  padding-bottom: 8px;
+}
+
+.tools {
+  margin-top: 10px;
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.search {
+  flex: 1 1 180px;
+  min-height: 44px;
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  background: var(--white);
+  padding: 0 14px;
+  color: var(--text);
+  font-size: 16px;
+}
+
+.alphabet {
+  display: flex;
+  gap: 5px;
+  overflow-x: auto;
+  padding: 10px 0 5px;
+  scrollbar-width: none;
+}
+
+.alphabet::-webkit-scrollbar {
+  display: none;
+}
+
+.letter-button {
+  flex: 0 0 34px;
+  width: 34px;
+  height: 34px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--white);
+  color: var(--navy);
+  font-weight: 800;
+}
+
+.list-info {
+  padding: 5px 2px 8px;
+  color: var(--gray);
+  font-size: 13px;
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.word-list {
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  background: var(--white);
+  overflow: hidden;
+}
+
+.letter-heading {
+  position: sticky;
+  top: 164px;
+  z-index: 4;
+  padding: 7px 14px;
+  background: #edf3fc;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  color: var(--navy);
+  font-weight: 900;
+}
+
+.word-row {
+  display: grid;
+  grid-template-columns: 36px 1fr 34px;
+  gap: 9px;
+  align-items: center;
+  min-height: 51px;
+  padding: 8px 12px;
+  border-bottom: 1px solid #edf0f5;
+  user-select: none;
+}
+
+.word-row.selected {
+  background: #f6f9ff;
+}
+
+.word-number {
+  text-align: right;
+  color: var(--gray);
+  font-size: 13px;
+}
+
+.list-word {
+  font-weight: 750;
+}
+
+.list-pronunciation {
+  margin-left: 4px;
+  color: var(--gray);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.checkbox {
+  width: 22px;
+  height: 22px;
+  accent-color: var(--blue);
+}
+
+.drag-active .word-list {
+  touch-action: none;
+}
+
+.toast {
+  position: fixed;
+  z-index: 100;
+  left: 50%;
+  bottom: calc(env(safe-area-inset-bottom) + 25px);
+  transform: translate(-50%, 20px);
+  opacity: 0;
+  pointer-events: none;
+  padding: 11px 16px;
+  border-radius: 100px;
+  background: #10234c;
+  color: white;
+  font-size: 14px;
+  transition: .2s;
+  white-space: nowrap;
+}
+
+.toast.show {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+@media (min-width: 750px) {
+  .screen {
+    padding-left: max(26px, calc((100vw - 900px) / 2));
+    padding-right: max(26px, calc((100vw - 900px) / 2));
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- HOME -->
+
+<section class="screen active" id="homeScreen">
+
+  <header class="topbar">
+    <div class="title-small">SAT Vocabulary</div>
+
+    <button class="button" id="homeListButton">
+      ☰ List
+    </button>
+  </header>
+
+  <main class="home-main">
+
+    <div class="home-box">
+
+      <h1 class="home-title">
+        SAT Words
+      </h1>
+
+      <div class="home-subtitle">
+        500 Word Study Deck
+      </div>
+
+      <button class="begin" id="beginButton">
+        Tap to begin
+      </button>
+
+      <div class="home-stats">
+        <span id="homeSelectedCount">500</span>
+        words selected
+        ·
+        <span id="homeDontKnowCount">0</span>
+        marked “Don't Know”
+      </div>
+
+    </div>
+
+  </main>
+
+</section>
+
+
+<!-- WORD -->
+
+<section class="screen" id="wordScreen">
+
+  <header class="topbar">
+
+    <button class="button icon-button homeButton">
+      ⌂
+    </button>
+
+    <span class="progress" id="progressNumber">
+      1
+    </span>
+
+    <button class="button" id="studyListButton">
+      ☰ List
+    </button>
+
+  </header>
+
+  <main class="study-area" id="wordTapArea">
+
+    <div class="word-container">
+
+      <div class="word" id="studyWord"></div>
+
+      <div
+        class="pronunciation"
+        id="studyPronunciation">
+      </div>
+
+      <div class="tap-hint">
+        Tap for definition
+      </div>
+
+    </div>
+
+  </main>
+
+</section>
+
+
+<!-- DEFINITION -->
+
+<section class="screen" id="definitionScreen">
+
+  <header class="topbar">
+
+    <button class="button icon-button homeButton">
+      ⌂
+    </button>
+
+    <div class="title-small">
+      Definition
+    </div>
+
+    <button class="button" id="definitionListButton">
+      ☰ List
+    </button>
+
+  </header>
+
+  <main class="study-area" id="definitionTapArea">
+
+    <div class="word-container">
+
+      <div
+        class="word"
+        id="definitionWord">
+      </div>
+
+      <div
+        class="pronunciation"
+        id="definitionPronunciation">
+      </div>
+
+      <div
+        class="definition"
+        id="definitionText">
+      </div>
+
+      <div
+        class="example"
+        id="exampleText">
+      </div>
+
+      <div class="tap-hint">
+        Tap anywhere else for the next word
+      </div>
+
+    </div>
+
+  </main>
+
+
+  <div class="definition-buttons">
+
+    <button
+      class="button"
+      id="backButton">
+      ← Back
+    </button>
+
+    <button
+      class="button homeButton">
+      ⌂ Home
+    </button>
+
+    <button
+      class="button"
+      id="forwardButton">
+      Forward →
+    </button>
+
+    <button
+      class="button"
+      id="sentenceButton">
+      Use in a sentence
+    </button>
+
+  </div>
+
+
+  <div class="bottom-buttons">
+
+    <button
+      class="button skip-button"
+      id="skipButton">
+      Skip
+    </button>
+
+    <button
+      class="button dont-button"
+      id="dontKnowButton">
+      Don't Know
+    </button>
+
+  </div>
+
+</section>
+
+
+<!-- LIST -->
+
+<section class="screen" id="listScreen">
+
+  <div class="list-header">
+
+    <header class="topbar">
+
+      <button
+        class="button icon-button"
+        id="listBackButton">
+        ←
+      </button>
+
+      <div class="title-small">
+        Word List
+      </div>
+
+      <button
+        class="button icon-button homeButton">
+        ⌂
+      </button>
+
+    </header>
+
+
+    <div class="tools">
+
+      <input
+        type="search"
+        class="search"
+        id="searchInput"
+        placeholder="Search words..."
+        autocomplete="off"
+      >
+
+      <button
+        class="button"
+        id="selectAllButton">
+        Select All
+      </button>
+
+      <button
+        class="button"
+        id="deselectAllButton">
+        Deselect All
+      </button>
+
+      <button
+        class="button"
+        id="dragButton">
+        Drag Select: Off
+      </button>
+
+    </div>
+
+
+    <div
+      class="alphabet"
+      id="alphabet">
+    </div>
+
+
+    <div class="list-info">
+
+      <span>
+        <b id="listSelectedCount">
+          500
+        </b>
+        selected
+      </span>
+
+      <span>
+        Drag mode selects multiple words
+      </span>
+
+    </div>
+
+  </div>
+
+  <div
+    class="word-list"
+    id="wordList">
+  </div>
+
+</section>
+
+
+<div
+  class="toast"
+  id="toast">
+</div>
+
+
+<script>
+
+/*
+  ===================================================
+  WORD DATABASE
+  Format:
+  WORD | PRONUNCIATION | DEFINITION
+  ===================================================
+*/
+
+const WORD_DATA = `
+Abate|uh-BAYT|to become less intense
+Abbreviate|uh-BREE-vee-ate|to shorten
+Abdicate|AB-di-kate|to give up power or responsibility
+Aberrant|uh-BERR-unt|abnormal; different from what is expected
+Abhor|ab-HOR|to hate intensely
+Abject|AB-jekt|extremely bad or miserable
+Abrasive|uh-BRAY-siv|harsh or irritating
+Abridge|uh-BRIJ|to shorten without losing the main meaning
+Abrogate|AB-roh-gate|to formally abolish
+Absolve|ab-ZOLV|to free from blame
+Abstain|ab-STAYN|to choose not to do something
+Abstract|AB-strakt|existing as an idea rather than a physical thing
+Abundant|uh-BUN-dunt|plentiful; more than enough
+Abysmal|uh-BIZ-mul|extremely bad
+Accentuate|ak-SEN-choo-ate|to emphasize or make noticeable
+Accessible|ak-SESS-uh-bul|easy to reach, use, or understand
+Acclaim|uh-KLAYM|enthusiastic praise
+Accommodate|uh-KOM-uh-date|to provide for or adjust to
+Accrue|uh-KROO|to accumulate over time
+Acquaint|uh-KWAYNT|to make familiar
+Acquiesce|ak-wee-ESS|to accept something reluctantly without protest
+Acumen|uh-KYOO-men|ability to make good judgments
+Acute|uh-KYOOT|severe, sharp, or highly perceptive
+Adept|uh-DEPT|highly skilled
+Adhere|ad-HEER|to stick to or follow closely
+Adjacent|uh-JAY-sunt|next to or nearby
+Admonish|ad-MON-ish|to warn or criticize firmly
+Adroit|uh-DROYT|skillful and clever
+Adulation|aj-uh-LAY-shun|excessive praise or admiration
+Adversarial|ad-ver-SAIR-ee-ul|involving conflict or opposition
+Adverse|AD-vers|harmful or unfavorable
+Adversity|ad-VER-si-tee|hardship or difficulty
+Advocate|AD-vuh-kate|to publicly support
+Aesthetic|ess-THET-ik|relating to beauty or appearance
+Affable|AF-uh-bul|friendly and approachable
+Affirm|uh-FERM|to state or confirm as true
+Affluent|AF-loo-unt|wealthy
+Aggrandize|uh-GRAN-dize|to increase power or importance
+Aggregate|AG-ri-gut|to combine into a whole
+Alacrity|uh-LAK-ri-tee|cheerful willingness or quickness
+Alienate|AY-lee-uh-nate|to cause someone to feel isolated
+Alleviate|uh-LEE-vee-ate|to make less severe
+Allocate|AL-uh-kate|to distribute for a purpose
+Allude|uh-LOOD|to refer to indirectly
+Altercation|awl-ter-KAY-shun|an angry argument
+Altruistic|al-troo-ISS-tik|concerned for others' welfare
+Amass|uh-MASS|to gather a large amount
+Ambiguous|am-BIG-yoo-us|having more than one possible meaning
+Ambivalent|am-BIV-uh-lunt|having conflicting feelings
+Ameliorate|uh-MEEL-yuh-rate|to improve or make better
+Amiable|AY-mee-uh-bul|friendly and pleasant
+Ample|AM-pul|more than enough
+Anachronism|uh-NAK-ruh-niz-um|something belonging to another time
+Anachronistic|uh-nak-ruh-NISS-tik|belonging to the wrong time period
+Analogous|uh-NAL-uh-gus|similar in certain ways
+Anathema|uh-NATH-uh-muh|something or someone intensely disliked
+Anecdotal|an-ik-DOH-tul|based on personal stories rather than strong evidence
+Animosity|an-uh-MOSS-i-tee|strong hostility
+Anomaly|uh-NOM-uh-lee|something that differs from the norm
+Antagonize|an-TAG-uh-nize|to cause hostility or anger
+Antecedent|an-tuh-SEE-dunt|something that came before
+Anticipate|an-TISS-uh-pate|to expect beforehand
+Antipathy|an-TIP-uh-thee|strong dislike
+Antithetical|an-tuh-THET-i-kul|directly opposed
+Apathetic|ap-uh-THET-ik|lacking interest or enthusiasm
+Apathy|AP-uh-thee|lack of interest or concern
+Apocryphal|uh-POK-ri-ful|probably untrue but widely believed
+Appease|uh-PEEZ|to calm or satisfy
+Apprehensive|ap-ri-HEN-siv|anxious or worried
+Apt|APT|appropriate or suitable
+Arbitrary|AR-bi-trair-ee|based on personal choice rather than reason
+Archaic|ar-KAY-ik|very old or outdated
+Ardent|AR-dunt|passionate or enthusiastic
+Arduous|AR-joo-us|difficult and requiring great effort
+Articulate|ar-TIK-yuh-late|able to express ideas clearly
+Ascertain|ass-er-TAYN|to find out with certainty
+Assert|uh-SERT|to state confidently
+Assess|uh-SESS|to evaluate
+Assiduous|uh-SIJ-oo-us|hardworking and persistent
+Assimilate|uh-SIM-uh-late|to absorb or integrate
+Assuage|uh-SWAYJ|to make less intense
+Astringent|uh-STRIN-junt|sharp or severe in manner
+Astute|uh-STOOT|clever and perceptive
+Attenuate|uh-TEN-yoo-ate|to weaken or reduce
+Audacious|aw-DAY-shus|bold and daring
+Augment|awg-MENT|to increase or add to
+Auspicious|aw-SPISH-us|suggesting future success
+Austere|aw-STEER|plain, strict, or severe
+Authentic|aw-THEN-tik|genuine; real
+Autonomous|aw-TON-uh-mus|independent; self-governing
+Avarice|AV-uh-riss|extreme greed
+Avaricious|av-uh-RISH-us|extremely greedy
+Averse|uh-VERS|strongly opposed to
+Axiom|AK-see-um|a generally accepted principle
+Banal|buh-NAL|boring because of being unoriginal
+Belie|bih-LYE|to give a false impression of
+Belligerent|buh-LIJ-er-unt|hostile and aggressive
+Benevolent|buh-NEV-uh-lunt|kind and generous
+Benign|bih-NINE|harmless or gentle
+Bias|BY-us|prejudice in favor of or against something
+Bolster|BOHL-ster|to support or strengthen
+Bombastic|bom-BASS-tik|overly grand or pompous
+Brevity|BREV-i-tee|shortness of expression or duration
+Bucolic|byoo-KOL-ik|relating to the pleasant aspects of the countryside
+Burgeon|BER-jun|to grow rapidly
+Candid|KAN-did|honest and straightforward
+Capricious|kuh-PRISH-us|unpredictable; changing suddenly
+Catalyst|KAT-uh-list|something that causes change
+Caustic|KAW-stik|sarcastic in a scathing way; able to burn or corrode
+Censure|SEN-shur|strong criticism
+Circumspect|SER-kum-spekt|cautious and thoughtful
+Circumvent|ser-kum-VENT|to find a way around an obstacle or rule
+Cite|SITE|to mention as evidence
+Clandestine|klan-DESS-tin|secret or hidden
+Coalesce|koh-uh-LESS|to come together into one
+Coerce|koh-ERS|to force someone to act
+Cogent|KOH-junt|clear, logical, and convincing
+Coherent|koh-HEER-unt|logical and consistent
+Collaborate|kuh-LAB-uh-rate|to work together
+Commend|kuh-MEND|to praise
+Commensurate|kuh-MEN-shur-it|corresponding in size, degree, or proportion
+Compelling|kuh-MPEL-ing|powerfully convincing
+Complacent|kuh-PLAY-sunt|overly satisfied and unconcerned
+Complement|KOM-pluh-munt|something that completes or improves another thing
+Comprehensive|kom-prih-HEN-siv|complete and thorough
+Concede|kun-SEED|to admit reluctantly
+Concise|kun-SICE|brief but clear
+Conclusive|kun-KLOO-siv|proving something decisively
+Concur|kun-KER|to agree
+Condescending|kon-di-SEN-ding|showing a sense of superiority
+Condone|kun-DOHN|to accept or allow wrongdoing
+Conflagration|kon-fluh-GRAY-shun|a large destructive fire
+Conjecture|kun-JEK-chur|a conclusion based on incomplete evidence
+Connotation|kon-uh-TAY-shun|an implied meaning or association
+Consensus|kun-SEN-sus|general agreement
+Consolidate|kun-SOL-i-date|to combine and strengthen
+Conspicuous|kun-SPIK-yoo-us|easily noticed
+Constrain|kun-STRAYN|to limit or restrict
+Contempt|kun-TEMPT|strong disrespect
+Contend|kun-TEND|to argue or maintain
+Contentious|kun-TEN-shus|likely to cause disagreement
+Contingent|kun-TIN-junt|dependent on something else
+Contradict|kon-truh-DIKT|to state the opposite
+Conundrum|kuh-NUN-drum|a difficult problem
+Conventional|kun-VEN-shuh-nul|traditional or commonly accepted
+Converge|kun-VERJ|to come together
+Convoluted|KON-vuh-loo-tid|extremely complicated
+Copious|KOH-pee-us|abundant
+Correlate|KOR-uh-late|to have a mutual relationship
+Corroborate|kuh-ROB-uh-rate|to support with evidence
+Credible|KRED-uh-bul|believable or trustworthy
+Criterion|kry-TEER-ee-un|a standard used for judgment
+Cryptic|KRIP-tik|mysterious or difficult to understand
+Cursory|KER-suh-ree|quick and not thorough
+Curtail|ker-TAYL|to reduce or cut short
+Cynical|SIN-i-kul|distrustful of people's motives
+Daunt|DAWNT|to intimidate or discourage
+Dearth|DERTH|a scarcity or lack of something
+Debacle|dih-BAH-kul|a complete failure
+Debilitate|dih-BIL-i-tate|to weaken
+Debunk|dih-BUNK|to expose as false
+Decry|dih-KRYE|to publicly condemn
+Deduce|dih-DOOS|to reach a conclusion through reasoning
+Deference|DEF-er-uns|respectful submission to another
+Deficient|dih-FISH-unt|lacking something necessary
+Definitive|dih-FIN-i-tiv|authoritative and conclusive
+Deft|DEFT|skillful
+Deleterious|del-uh-TEER-ee-us|harmful
+Delineate|dih-LIN-ee-ate|to describe precisely
+Delineation|dih-lin-ee-AY-shun|precise description
+Demagogue|DEM-uh-gog|a leader who gains support by appealing to emotions and prejudices
+Demonstrable|DEM-un-struh-bul|capable of being proven
+Demur|dih-MER|to object or hesitate
+Denigrate|DEN-i-grate|to criticize unfairly
+Denounce|dih-NOUNS|to publicly condemn
+Depict|dih-PIKT|to represent or describe
+Deplete|dih-PLEET|to use up or reduce greatly
+Deprive|dih-PRYVE|to prevent from having something
+Deride|dih-RYDE|to mock or ridicule
+Derivative|dih-RIV-uh-tiv|based on something else
+Derive|dih-RYVE|to obtain from a source
+Desolate|DESS-uh-lit|empty, abandoned, or miserable
+Despondent|dih-SPON-dunt|very discouraged or unhappy
+Desultory|DESS-ul-tor-ee|lacking a clear plan or purpose
+Deter|dih-TER|to discourage or prevent
+Detrimental|det-ri-MEN-tul|harmful
+Deviate|DEE-vee-ate|to depart from a normal course
+Diatribe|DYE-uh-tribe|a bitter verbal attack
+Dichotomy|dye-KOT-uh-mee|division into two contrasting parts
+Didactic|dye-DAK-tik|intended to teach
+Diffident|DIF-i-dunt|lacking self-confidence
+Diffuse|dih-FYOOZ|to spread widely
+Digress|dye-GRESS|to move away from the main subject
+Diligent|DIL-i-junt|careful and hardworking
+Diminish|dih-MIN-ish|to make or become smaller
+Discerning|dih-SER-ning|showing good judgment
+Discredit|diss-KRED-it|to harm the reputation or credibility of
+Discrepancy|diss-KREP-un-see|an inconsistency or difference
+Disdain|diss-DAYN|a feeling of contempt
+Disinterested|diss-IN-tris-tid|impartial; not influenced by personal gain
+Disparage|dih-SPAIR-ij|to speak of negatively
+Disparate|DISS-puh-rit|fundamentally different
+Disparity|dih-SPAIR-i-tee|a significant difference
+Dispassionate|diss-PASH-uh-nut|unbiased and unemotional
+Dissemble|dih-SEM-bul|to conceal one's true motives or feelings
+Disseminate|dih-SEM-uh-nate|to spread widely
+Dissemination|dih-sem-uh-NAY-shun|widespread distribution
+Divergent|dye-VER-junt|moving or developing differently
+Doctrine|DOK-trin|a set of beliefs
+Dogmatic|dog-MAT-ik|unwilling to consider other beliefs
+Dubious|DOO-bee-us|doubtful or uncertain
+Eccentric|ek-SEN-trik|unconventional or unusual
+Eclectic|ih-KLEK-tik|drawn from many different sources
+Efficacious|ef-i-KAY-shus|effective
+Efficacy|EF-i-kuh-see|ability to produce the desired result
+Effusive|ih-FYOO-siv|expressing emotion excessively
+Egregious|ih-GREE-jus|extremely bad
+Elated|ih-LAY-tid|extremely happy
+Elicit|ih-LISS-it|to draw out a response
+Eloquent|EL-uh-kwunt|fluent and persuasive
+Elucidate|ih-LOO-si-date|to make clear
+Elusive|ih-LOO-siv|difficult to find or achieve
+Embargo|em-BAR-goh|an official restriction on trade
+Embellish|em-BELL-ish|to decorate or exaggerate
+Eminent|EM-uh-nunt|famous and respected
+Empirical|em-PEER-i-kul|based on observation or experiment
+Emphatic|em-FAT-ik|expressed forcefully
+Emulate|EM-yuh-late|to imitate in an effort to equal
+Endorse|en-DORS|to support or approve
+Enervate|EN-er-vate|to weaken
+Engender|en-JEN-der|to cause or produce
+Enhance|en-HANS|to improve or increase
+Enigma|ih-NIG-muh|something mysterious
+Enigmatic|en-ig-MAT-ik|mysterious
+Enmity|EN-mi-tee|deep hostility
+Entail|en-TAYL|to involve as a necessary result
+Enumerate|ih-NOO-muh-rate|to list one by one
+Ephemeral|ih-FEM-er-ul|lasting a very short time
+Equanimity|ee-kwuh-NIM-i-tee|calmness under pressure
+Equitable|EK-wi-tuh-bul|fair and impartial
+Equivocal|ih-KWIV-uh-kul|ambiguous or unclear
+Equivocate|ih-KWIV-uh-kate|to use ambiguous language to avoid commitment
+Eradicate|ih-RAD-i-kate|to completely eliminate
+Erratic|ih-RAT-ik|unpredictable or irregular
+Erroneous|ih-ROH-nee-us|incorrect
+Esoteric|ess-uh-TAIR-ik|understood by only a small group
+Exacerbate|ig-ZASS-er-bate|to make worse
+Exculpate|EK-skul-pate|to clear from blame
+Exemplify|ig-ZEM-pluh-fye|to serve as an example
+Exigent|EK-si-junt|urgent or demanding
+Exonerate|ig-ZON-er-ate|to clear from blame
+Exorbitant|ig-ZOR-bi-tunt|excessively high
+Expedite|EK-spuh-dite|to make happen faster
+Explicit|ik-SPLISS-it|clearly and directly stated
+Exploitation|ek-sploy-TAY-shun|unfair use for one's benefit
+Extrapolate|ik-STRAP-uh-late|to estimate beyond known information
+Extraneous|ek-STRAY-nee-us|irrelevant or unnecessary
+Extol|ik-STOHL|to praise highly
+Fabricate|FAB-ri-kate|to invent or make up
+Facile|FASS-ul|appearing easy but often superficial
+Facilitate|fuh-SIL-i-tate|to make easier
+Fallacious|fuh-LAY-shus|based on faulty reasoning
+Fastidious|fa-STID-ee-us|very attentive to detail
+Feasible|FEE-zuh-bul|possible and practical
+Fervent|FER-vunt|intensely enthusiastic
+Finite|FYE-nite|having limits
+Fluctuate|FLUK-choo-ate|to rise and fall irregularly
+Formidable|FOR-mi-duh-bul|difficult to overcome
+Fortify|FOR-ti-fye|to strengthen
+Fortuitous|for-TOO-i-tus|happening by chance
+Foster|FOSS-ter|to encourage development
+Frivolous|FRIV-uh-lus|lacking seriousness or importance
+Frugal|FROO-gul|careful about spending
+Fundamental|fun-duh-MEN-tul|basic and essential
+Furtive|FER-tiv|secretive and trying to avoid notice
+Futile|FYOO-tul|incapable of producing a useful result
+Garrulous|GAIR-uh-lus|excessively talkative
+Germane|jer-MAYN|relevant to the subject
+Gratuitous|gruh-TOO-i-tus|unnecessary or uncalled for
+Gregarious|gri-GAIR-ee-us|sociable and outgoing
+Hackneyed|HAK-need|overused and unoriginal
+Haphazard|hap-HAZ-erd|lacking order or planning
+Harangue|huh-RANG|a lengthy, aggressive speech
+Hinder|HIN-der|to obstruct or delay
+Homogeneous|hoh-muh-JEE-nee-us|consisting of similar parts
+Hypothetical|hye-puh-THET-i-kul|based on a proposed idea rather than fact
+Iconoclast|eye-KON-uh-klast|someone who challenges established beliefs
+Idiosyncrasy|id-ee-oh-SING-kruh-see|a distinctive personal characteristic
+Immutable|ih-MYOO-tuh-bul|unable to change
+Imminent|IM-uh-nunt|about to happen
+Impartial|im-PAR-shul|unbiased and fair
+Impartiality|im-par-shee-AL-i-tee|lack of bias
+Impeccable|im-PEK-uh-bul|flawless
+Impetuous|im-PETCH-oo-us|acting quickly without thought
+Impetus|IM-puh-tus|something that causes action or progress
+Implacable|im-PLAK-uh-bul|impossible to calm or satisfy
+Implicit|im-PLISS-it|suggested but not directly stated
+Imply|im-PLYE|to suggest without directly saying
+Inadvertent|in-ad-VER-tunt|accidental
+Incentive|in-SEN-tiv|something that motivates action
+Incessant|in-SESS-unt|continuing without stopping
+Inchoate|in-KOH-it|not fully developed
+Incidental|in-si-DEN-tul|secondary or occurring by chance
+Incisive|in-SYE-siv|clear and sharply analytical
+Incongruous|in-KONG-groo-us|out of place or inconsistent
+Incontrovertible|in-kon-truh-VER-ti-bul|impossible to dispute
+Incredulous|in-KREJ-uh-lus|unwilling to believe
+Indefatigable|in-di-FAT-i-guh-bul|tireless
+Indifferent|in-DIF-er-unt|unconcerned or uninterested
+Indigenous|in-DIJ-uh-nus|naturally originating in a place
+Indispensable|in-di-SPEN-suh-bul|absolutely necessary
+Indolent|IN-duh-lunt|lazy
+Induce|in-DOOS|to cause something to happen
+Inevitable|in-EV-i-tuh-bul|certain to happen
+Infer|in-FER|to reach a conclusion from evidence
+Inferred|in-FERD|concluded from evidence
+Ingenuous|in-JEN-yoo-us|innocent and straightforward
+Inherent|in-HEER-unt|existing naturally as part of something
+Inhibit|in-HIB-it|to restrain or prevent
+Inimical|in-IM-i-kul|harmful or hostile
+Innate|ih-NATE|existing naturally from birth
+Innocuous|ih-NOK-yoo-us|harmless
+Innovative|IN-uh-vay-tiv|introducing new ideas
+Insidious|in-SID-ee-us|gradually causing hidden harm
+Insipid|in-SIP-id|dull or lacking flavor
+Insular|IN-suh-ler|narrow-minded or isolated
+Integral|IN-ti-grul|essential to the whole
+Interdependent|in-ter-di-PEN-dunt|mutually dependent
+Intermittent|in-ter-MIT-unt|occurring at irregular intervals
+Intractable|in-TRAK-tuh-bul|difficult to control, manage, or solve
+Intransigent|in-TRAN-si-junt|unwilling to compromise
+Intrepid|in-TREP-id|fearless
+Intrinsic|in-TRIN-sik|naturally belonging to something
+Inveterate|in-VET-er-it|long-established and unlikely to change
+Irrefutable|ir-ri-FYOO-tuh-bul|impossible to disprove
+Irreverent|ih-REV-er-unt|showing lack of respect
+Judicious|joo-DISH-us|showing good judgment
+Juxtapose|JUK-stuh-pohz|to place side by side for comparison
+Laconic|luh-KON-ik|using very few words
+Lament|luh-MENT|to express sorrow or regret
+Latent|LAY-tunt|present but not yet visible or active
+Legitimate|luh-JIT-uh-mut|lawful, valid, or reasonable
+Loquacious|loh-KWAY-shus|very talkative
+Lucid|LOO-sid|clear and easy to understand
+Magnanimous|mag-NAN-uh-mus|generous and forgiving
+Malleable|MAL-ee-uh-bul|easily shaped or influenced
+Manifest|MAN-uh-fest|clear or obvious
+Marginal|MAR-juh-nul|minor or at the edge
+Maverick|MAV-er-ik|an independent-minded person who resists convention
+Meager|MEE-ger|lacking in quantity
+Mendacious|men-DAY-shus|dishonest
+Mercurial|mer-KYOOR-ee-ul|changing moods unpredictably
+Methodical|muh-THOD-i-kul|orderly and systematic
+Meticulous|muh-TIK-yuh-lus|extremely careful and precise
+Mitigate|MIT-i-gate|to make less severe
+Mundane|mun-DAYN|ordinary and uninteresting
+Munificent|myoo-NIF-i-sunt|extremely generous
+Myriad|MEER-ee-ud|a very large number
+Nebulous|NEB-yuh-lus|vague or unclear
+Negligible|NEG-li-juh-bul|too small to be important
+Nonchalant|non-shuh-LAHNT|casually unconcerned
+Notorious|noh-TOR-ee-us|famous for something bad
+Novel|NOV-ul|new or original
+Nuance|NOO-ahns|a subtle difference
+Obdurate|OB-doo-rit|stubbornly refusing to change
+Obfuscate|OB-fuh-skate|to make confusing or unclear
+Objective|ub-JEK-tiv|unbiased; based on facts
+Obscure|ub-SKYOOR|unclear or not well known
+Obsequious|ub-SEE-kwee-us|excessively eager to please or obey
+Obsolete|OB-suh-leet|no longer used
+Obstinate|OB-stuh-nut|stubborn
+Obviate|OB-vee-ate|to remove the need for something
+Ominous|OM-uh-nus|suggesting something bad will happen
+Omit|oh-MIT|to leave out
+Onerous|OH-ner-us|burdensome or difficult
+Opaque|oh-PAYK|difficult to understand; not transparent
+Ornate|or-NATE|highly decorated
+Ostensible|ah-STEN-suh-bul|appearing true but possibly not actually true
+Pacify|PASS-uh-fye|to calm
+Palpable|PAL-puh-bul|easily noticed or felt
+Paradigm|PAIR-uh-dyme|a model or typical example
+Paradox|PAIR-uh-doks|an apparent contradiction that may contain truth
+Paramount|PAIR-uh-mount|more important than anything else
+Parsimonious|par-suh-MOH-nee-us|extremely unwilling to spend money
+Partisan|PAR-tuh-zun|strongly supporting one side
+Paucity|PAW-si-tee|a small or insufficient amount
+Pedantic|puh-DAN-tik|overly concerned with minor details
+Pejorative|puh-JOR-uh-tiv|expressing criticism or disapproval
+Perfunctory|per-FUNK-tuh-ree|done with little care or interest
+Peripheral|puh-RIF-er-ul|secondary or on the edge
+Pernicious|per-NISH-us|very harmful, often gradually
+Perpetuate|per-PETCH-oo-ate|to cause to continue
+Perspicacious|per-spih-KAY-shus|having excellent insight
+Pertinent|PER-tuh-nunt|relevant
+Pervasive|per-VAY-siv|spreading throughout
+Phenomenon|fuh-NOM-uh-non|an observable event or occurrence
+Placate|PLAY-kate|to calm someone's anger
+Plausible|PLAW-zuh-bul|reasonable or believable
+Polemic|puh-LEM-ik|a strong verbal or written attack
+Pragmatic|prag-MAT-ik|practical and realistic
+Pragmatism|PRAG-muh-tiz-um|focus on practical solutions
+Precarious|prih-KAIR-ee-us|unstable or uncertain
+Precedent|PRESS-i-dunt|an earlier example used as a guide
+Precipitate|prih-SIP-i-tate|to cause something to happen suddenly or sooner than expected
+Preclude|prih-KLOOD|to prevent from happening
+Predominant|prih-DOM-uh-nunt|most common or powerful
+Presume|prih-ZOOM|to suppose based on probability
+Presumptuous|prih-ZUMP-choo-us|overly bold or arrogant
+Prevalent|PREV-uh-lunt|widespread or common
+Prevaricate|prih-VAIR-i-kate|to avoid telling the truth directly
+Probity|PROH-bi-tee|honesty and strong moral principles
+Proclivity|proh-KLIV-i-tee|a natural tendency
+Profound|proh-FOUND|deep or significant
+Proliferate|proh-LIF-er-ate|to increase rapidly in number
+Prolific|proh-LIF-ik|producing a large amount
+Propensity|proh-PEN-si-tee|a natural inclination
+Proponent|proh-POH-nunt|a supporter of an idea
+Prosaic|proh-ZAY-ik|ordinary and unimaginative
+Provocative|proh-VOK-uh-tiv|causing strong reaction or thought
+Prudent|PROO-dunt|careful and sensible
+Qualify|KWOL-uh-fye|to limit or modify a statement
+Quixotic|kwik-SOT-ik|idealistic but unrealistic
+Rationale|rash-uh-NAL|the reasoning behind something
+Rebut|rih-BUT|to argue against with evidence
+Recalcitrant|rih-KAL-si-trunt|resisting authority or control
+Reciprocal|rih-SIP-ruh-kul|given or felt mutually
+Reclusive|rih-KLOO-siv|avoiding other people
+Reconcile|REK-un-syle|to make compatible
+Recondite|REK-un-dyte|difficult to understand
+Redundant|rih-DUN-dunt|unnecessarily repetitive
+Refute|rih-FYOOT|to prove wrong
+Reinforce|ree-in-FORS|to strengthen
+Relegate|REL-uh-gate|to assign to a lower position
+Reluctant|rih-LUK-tunt|unwilling or hesitant
+Reproach|rih-PROHCH|to express disappointment or criticism
+Repudiate|rih-PYOO-dee-ate|to reject strongly
+Resilient|rih-ZIL-yunt|able to recover quickly
+Reticent|RET-i-sunt|reluctant to speak
+Revere|rih-VEER|to deeply respect
+Reverent|REV-er-unt|showing deep respect
+Rigorous|RIG-er-us|extremely thorough or strict
+Sagacious|suh-GAY-shus|wise and perceptive
+Salient|SAY-lee-unt|most noticeable or important
+Sanction|SANK-shun|to officially approve; also, a penalty
+Sanguine|SANG-gwin|optimistic
+Scrutinize|SKROO-tuh-nize|to examine carefully
+Skeptical|SKEP-ti-kul|doubtful or questioning
+Solicitous|suh-LISS-i-tus|showing care or concern
+Soporific|sop-uh-RIF-ik|causing sleepiness
+Specious|SPEE-shus|appearing convincing but actually false
+Sporadic|spuh-RAD-ik|occurring irregularly
+Spurious|SPYOOR-ee-us|false or not genuine
+Stoic|STOH-ik|enduring hardship without complaint
+Stolid|STOL-id|showing little emotion
+Subjective|sub-JEK-tiv|based on personal feelings
+Substantiate|sub-STAN-shee-ate|to support with evidence
+Subtle|SUT-ul|not obvious
+Succinct|suk-SINKT|brief and clearly expressed
+Superficial|soo-per-FISH-ul|lacking depth
+Superfluous|soo-PER-floo-us|unnecessary
+Surreptitious|sur-up-TISH-us|secretive, especially to avoid notice
+Synthesize|SIN-thuh-size|to combine ideas into a whole
+Tacit|TASS-it|understood without being stated
+Tantamount|TAN-tuh-mount|equivalent in effect
+Tenacious|tuh-NAY-shus|persistent and determined
+Tentative|TEN-tuh-tiv|uncertain or not final
+Tenuous|TEN-yoo-us|weak or uncertain
+Tepid|TEP-id|showing little enthusiasm
+Theoretical|thee-uh-RET-i-kul|based on ideas rather than practical experience
+Transient|TRAN-zee-unt|temporary
+Trenchant|TREN-chunt|sharp, effective, and insightful
+Trepidation|trep-i-DAY-shun|fear or anxiety about something that may happen
+Trivial|TRIV-ee-ul|of little importance
+Ubiquitous|yoo-BIK-wi-tus|present everywhere
+Unambiguous|un-am-BIG-yoo-us|clear; having only one meaning
+Undermine|un-der-MINE|to weaken
+Underscore|un-der-SKOR|to emphasize
+Unequivocal|un-ih-KWIV-uh-kul|completely clear and unambiguous
+Uniform|YOO-ni-form|consistent or the same throughout
+Unprecedented|un-PRESS-i-den-tid|never having happened before
+Vacillate|VASS-uh-late|to repeatedly change one's mind
+Vacuous|VAK-yoo-us|lacking thought or intelligence
+Validate|VAL-i-date|to confirm as valid
+Variable|VAIR-ee-uh-bul|capable of changing
+Vehement|VEE-uh-munt|showing strong feeling
+Venerable|VEN-er-uh-bul|respected because of age or achievement
+Venerate|VEN-er-ate|to regard with great respect
+Veracity|vuh-RASS-i-tee|truthfulness or accuracy
+Verbose|ver-BOHS|using too many words
+Viable|VYE-uh-bul|capable of working successfully
+Vindicate|VIN-di-kate|to clear of blame or prove correct
+Vindictive|vin-DIK-tiv|seeking revenge
+Vitriolic|vit-ree-OL-ik|filled with bitter criticism
+Vociferous|voh-SIF-er-us|loudly expressing opinions
+Volatile|VOL-uh-tul|likely to change suddenly
+Wane|WAYN|to gradually decrease
+Wary|WAIR-ee|cautious
+Zealous|ZEL-us|extremely enthusiastic
+`;
+/*
+===================================================
+TURN THE WORD DATABASE INTO AN ARRAY
+===================================================
+*/
+
+const WORDS = WORD_DATA
